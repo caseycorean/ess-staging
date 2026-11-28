@@ -1,10 +1,10 @@
 {
-  "website_commit": "f032c24833ee2ffd45974e8e3376432bd3dc830a",
-  "branch": "claude/visitor-value-review",
-  "local_changes": false,
-  "built": "2026-11-28 10:20 PST",
-  "source_note": "f032c24 = 5b476ae + 2 commits (spec tire tile 'No gain'; suspension geometry follows working vehicle). Only the 3 changed modules were replaced; page banners still name 5b476ae.",
-  "pages": 145,
-  "editorial_review": true,
+  "website_commit": "8641755420eac89d04da23638c28b11b7cdab647",
+  "branch": "claude/saturday-convergence",
+  "local_changes": true,
+  "built": "2026-11-28 10:33 PST",
+  "source_note": "checkpoint 1 8641755: white theme, icons, Menu, homepage, Replay legend",
+  "pages": 152,
+  "editorial_review": false,
   "notes": "Unlisted development site. noindex on every page, robots.txt disallows all, no sitemap, no analytics."
 }

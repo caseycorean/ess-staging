@@ -370,3 +370,58 @@ body[data-ess-tone=neutral][data-ess-tone]{
 }
 /* Claude 28 Nov: a <button class="btn secondary"> (spec page "Use as working vehicle") fell back to the browser font and grey fill beside matching links. */
 button.btn{font:inherit;cursor:pointer}button.btn.secondary{background:transparent}
+
+/* ===== ESS white theme (owner visual direction, 28 Nov 2026; reference design/ess-white-replay-reference.html) =====
+   One place for the palette: white surfaces, charcoal text, restrained brown rules, blue as the weighted accent.
+   Pages and tools inherit these tokens; do not add page-specific colour overrides.
+   Affordances: an arrow (→) means "goes somewhere", a chevron means "opens here", underlined text is an inline link. */
+:root{background:#fff}
+body[data-ess-tone=neutral][data-ess-tone]{
+  --np-ivory:#fff;--np-white:#fff;--np-soft:#f7f5f2;--np-rule:#d9cbbb;--np-edge:#a58b70;
+  --np-ink:#28343e;--np-copy:#545c63;--np-blue:#2c5a7e;--np-blue-dark:#213f58;--np-light-blue:#c9dceb;
+  --np-brown:#8a5a2b;--np-graphite:#28343e;--np-graphite-dark:#1e272e;
+  --ess-primary-run:#28699c;--ess-comparison-run:#98601b;
+  background:#fff;color:var(--np-ink)
+}
+[data-ess-tone=neutral] .ess-global.site-header{border-bottom-color:var(--np-rule)!important}
+.ess-icon{width:1.25em;height:1.25em;flex:none;vertical-align:-.22em;stroke-width:2}
+/* menu */
+.ess-directory[open]{background:#fff}
+.ess-directory-bar h2{font-size:1.2rem}
+.ess-directory .ess-chevron{width:1.15rem;height:1.15rem;border:0;transform:none;transition:transform .15s ease;color:var(--np-blue)}
+.ess-directory-expand[aria-expanded=true] .ess-chevron{transform:rotate(180deg)}
+.ess-directory-expand[aria-expanded=true]{background:var(--np-soft);border-color:transparent}
+.ess-directory-group > .ess-directory-expand,.ess-directory-section{color:var(--np-ink)}
+.ess-directory-subnav a{color:var(--np-blue-dark);text-decoration:none}
+.ess-directory-subnav a::after{content:"→";margin-inline-start:.4rem;color:var(--np-edge)}
+.ess-directory-body a[data-ess-section="My Garage"],.ess-directory-body a[data-ess-section="My Garage"]:hover{
+  background:#fff;color:var(--np-ink);border:1px solid var(--np-rule);border-inline-start:var(--np-card-mark) solid var(--np-blue)}
+.ess-directory-body a[data-ess-section="My Garage"]:hover{background:var(--np-soft)}
+.ess-directory-close{border-color:var(--np-rule);color:var(--np-ink)}
+/* cards: white, brown rule, blue mark */
+[data-ess-tone=neutral] :is(.ess-intent,.ess-feature-card,.ess-task-links a,.plan-add button,.ess-band-card,.ess-capability-band .ess-task-links a){
+  background:#fff;border:1px solid var(--np-rule);border-inline-start:var(--np-card-mark) solid var(--np-blue)}
+[data-ess-tone=neutral] :is(.ess-intent,.ess-feature-card,.ess-task-links a,.plan-add button,.ess-band-card):is(:hover,:focus-visible){background:var(--np-soft);border-color:var(--np-edge);border-inline-start-color:var(--np-blue)}
+.ess-global .ess-garage-link,.ess-global .ess-garage-link[aria-current],.ess-home .ess-intent.ess-home-garage{background:#fff;border-color:var(--np-rule);border-inline-start-color:var(--np-blue);color:var(--np-ink)}
+.ess-home .ess-intent strong{color:var(--np-ink)}
+.ess-home .ess-intent span{color:var(--np-copy)}
+/* icons on cards and hubs (shared icon set; transparent, inherits colour) */
+.ess-intent{position:relative}
+.ess-intent .ess-icon{width:1.6rem;height:1.6rem;color:var(--np-blue);margin-bottom:.15rem}
+.ess-feature-art.ess-icon-art,.ess-band-card .ess-band-art.ess-icon-art{background:var(--np-soft);color:var(--np-blue);aspect-ratio:auto;min-height:0;padding:1.1rem 0}
+.ess-icon-art .ess-icon{width:2.6rem;height:2.6rem;stroke-width:1.75}
+.ess-band-card .ess-band-art.ess-icon-art{border-bottom:1px solid var(--np-rule)}
+.ess-feature-card .ess-feature-art img{background:var(--np-soft)}
+.ess-home-continue{display:flex;flex-wrap:wrap;align-items:center;gap:.35rem .75rem;margin:.2rem 0 .8rem;padding:.55rem .75rem;border:1px solid var(--np-rule);border-inline-start:var(--np-card-mark) solid var(--np-brown);border-radius:var(--np-radius);background:#fff}
+.ess-home-continue[hidden]{display:none}
+.ess-home-continue strong{color:var(--np-ink)}
+.ess-home-continue a{min-height:44px;display:inline-flex;align-items:center;color:var(--np-blue-dark)}
+/* buttons: one primary style, one secondary style */
+[data-ess-tone=neutral] :is(.btn.primary,.button.primary){background:var(--np-blue);border-color:var(--np-blue);color:#fff}
+[data-ess-tone=neutral] :is(.btn.primary,.button.primary):hover{background:var(--np-blue-dark)}
+[data-ess-tone=neutral] :is(.btn.secondary,.button.secondary){background:#fff;border:1px solid var(--np-edge);color:var(--np-blue-dark)}
+[data-ess-tone=neutral] :is(.btn.secondary,.button.secondary):hover{background:var(--np-soft)}
+[data-ess-tone=neutral] main a:not([class]){color:var(--np-blue-dark);text-decoration:underline;text-underline-offset:.15em}
+[data-ess-tone=neutral] :is(.footer,.foot){border-top:1px solid var(--np-rule)}
+/* Replay stage palette (light overhead view); stage.mjs reads these. */
+[data-ess-tone=neutral] .rp{--replay-bg:#f7f6f3;--replay-road:#e4e0d8;--replay-edge:#a99c8c;--replay-text:#28343e;--replay-muted:#5d646a}

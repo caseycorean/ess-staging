@@ -3,17 +3,42 @@
 // car where its calculated trace says it is at time t. Nothing moves that the model did not calculate.
 // Colours come from CSS custom properties on the canvas (--replay-*), so the site palette can change without code.
 import { buildPath } from '../../engine/path-geometry.mjs';
-import { drawCar, laneColors } from '../replay.mjs';
 import { sampleAt, LETTERS } from './runs.mjs';
 
-const LANE_KEYS = ['a', 'b', 'c'];
-export const laneColor = i => laneColors[LANE_KEYS[i]] ?? '#ffffff';
+// Owner 28 Nov (design/ess-white-replay-reference.html): stable primary / comparison colours, the same in the legend,
+// on the road and in the results. Each lane also has a non-colour cue: its own lane (or side of the road) and a body
+// style — solid, outline, dashed outline — shown in the legend swatch.
+export const LANE_COLORS = ['#28699c', '#98601b', '#4f7a56'];
+export const LANE_STYLES = ['solid', 'outline', 'dashed'];
+export const laneColor = i => LANE_COLORS[i] ?? '#28343e';
+
+/** Simple top-view car (shared replay symbol): body, cabin, four tyres. style: solid | outline | dashed. */
+export function drawCar(ctx, x, y, angle, color, mph, scale = 1, style = 'solid', ground = '#fff') {
+  ctx.save();
+  ctx.translate(x, y); ctx.rotate(angle); ctx.scale(scale, scale);
+  if (mph > 8) {   // speed trace behind the car
+    ctx.strokeStyle = color; ctx.globalAlpha = .3; ctx.lineWidth = 1.6;
+    for (const dy of [-4, 4]) { ctx.beginPath(); ctx.moveTo(-26 - Math.min(mph * .24, 26), dy); ctx.lineTo(-20, dy); ctx.stroke(); }
+    ctx.globalAlpha = 1;
+  }
+  const round = (x0, y0, w, h, r) => { ctx.beginPath(); ctx.moveTo(x0 + r, y0); ctx.arcTo(x0 + w, y0, x0 + w, y0 + h, r); ctx.arcTo(x0 + w, y0 + h, x0, y0 + h, r); ctx.arcTo(x0, y0 + h, x0, y0, r); ctx.arcTo(x0, y0, x0 + w, y0, r); ctx.closePath(); };
+  ctx.fillStyle = '#28343e';   // tyres
+  for (const dx of [-14, 9]) for (const dy of [-11.5, 8.5]) ctx.fillRect(dx, dy, 7, 3);
+  round(-20, -9, 40, 18, 6);
+  ctx.lineWidth = 2.4; ctx.strokeStyle = color;
+  if (style === 'solid') { ctx.fillStyle = color; ctx.fill(); }
+  else { ctx.fillStyle = ground; ctx.fill(); if (style === 'dashed') ctx.setLineDash([4, 3]); ctx.stroke(); ctx.setLineDash([]); }
+  round(-7, -6, 13, 12, 3);   // cabin
+  if (style === 'solid') { ctx.fillStyle = 'rgba(255,255,255,.55)'; ctx.fill(); }
+  else { ctx.lineWidth = 1.6; ctx.stroke(); }
+  ctx.restore();
+}
 
 function theme(el) {
   const cs = el && typeof getComputedStyle === 'function' ? getComputedStyle(el) : null;
   const v = (name, d) => (cs?.getPropertyValue(name) || '').trim() || d;
-  return { bg: v('--replay-bg', '#1b1f1b'), road: v('--replay-road', '#3a403a'), edge: v('--replay-edge', '#7b8378'),
-    text: v('--replay-text', '#f4eee4'), muted: v('--replay-muted', '#b7b1a4'), brake: v('--replay-brake', '#e0604f'),
+  return { bg: v('--replay-bg', '#f7f6f3'), road: v('--replay-road', '#e7e3dc'), edge: v('--replay-edge', '#a99c8c'),
+    text: v('--replay-text', '#28343e'), muted: v('--replay-muted', '#5d646a'), brake: v('--replay-brake', '#b8442f'),
     font: v('--replay-font', 'ui-monospace, SFMono-Regular, Consolas, monospace') };
 }
 
@@ -42,10 +67,10 @@ export function paint(ctx, scene, t, rect, opts = {}) {
   ctx.beginPath(); ctx.rect(X0, Y0, W, H); ctx.clip();
   ctx.fillStyle = th.bg; ctx.fillRect(X0, Y0, W, H);
   const lanes = scene.runs.map((run, i) => ({ run, i, q: run.ok ? sampleAt(run, Math.min(t, run.cruise ? t : run.time)) : null }));
-  const hudH = opts.hud === false ? 0 : Math.min(18 * lanes.length + 10, H * .34);
+  const hudH = opts.hud === true ? Math.min(18 * lanes.length + 10, H * .34) : 0;   // the DOM legend carries names and live figures
   if (scene.road.kind === 'strip') strip(ctx, scene, lanes, { x: X0, y: Y0 + hudH, w: W, h: H - hudH }, th, t);
   else path(ctx, scene, lanes, { x: X0, y: Y0 + hudH, w: W, h: H - hudH }, th, t);
-  if (opts.hud !== false) hud(ctx, scene, lanes, { x: X0, y: Y0, w: W, h: hudH }, th, t);
+  if (opts.hud === true) hud(ctx, scene, lanes, { x: X0, y: Y0, w: W, h: hudH }, th, t);
   ctx.restore();
 }
 
@@ -85,13 +110,15 @@ function hud(ctx, scene, lanes, r, th, t) {
   ctx.textAlign = 'left';
 }
 
-/** Letter tag beside a car on the road (non-colour cue). */
-function tag(ctx, x, y, i, th) {
-  ctx.save();
-  ctx.font = `700 11px ${th.font}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-  ctx.fillStyle = 'rgba(0,0,0,.55)'; ctx.beginPath(); ctx.arc(x, y, 8, 0, Math.PI * 2); ctx.fill();
-  ctx.fillStyle = '#fff'; ctx.fillText(LETTERS[i], x, y + .5);
-  ctx.restore();
+/** Live figure for one lane at time t (the legend shows it; the canvas HUD is optional). */
+export function liveFigure(scene, i, t) {
+  const run = scene.runs[i]; if (!run?.ok) return 'no run';
+  const q = sampleAt(run, Math.min(t, run.cruise ? t : run.time));
+  const done = !run.cruise && t >= run.time;
+  if (done) { const place = scene.order?.length > 1 ? PLACE[scene.order.indexOf(i)] : ''; return `${place ? place + ' · ' : ''}${scene.key === 'brake' ? `stopped in ${fmt(run.distance)} ft` : `${fmt(run.time, 2)} s`}`; }
+  const lead = Math.max(...scene.runs.map((r, k) => r.ok && !r.cruise ? sampleAt(r, Math.min(t, r.time)).s : 0), 0);
+  const gap = run.cruise ? 0 : lead - q.s;
+  return `${fmt(q.mph)} mph${gap >= 1 ? ` · ${fmt(gap)} ft back` : ''}`;
 }
 
 function strip(ctx, scene, lanes, r, th, t) {
@@ -120,8 +147,7 @@ function strip(ctx, scene, lanes, r, th, t) {
     if (scene.key === 'brake' && t >= run.time) {   // where each car stopped
       ctx.strokeStyle = laneColor(i); ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(X(run.distance), y - laneH / 2 + 3); ctx.lineTo(X(run.distance), y + laneH / 2 - 3); ctx.stroke();
     }
-    drawCar(ctx, X(q.s), y, 0, laneColor(i), q.mph, Math.min(1, laneH / 34));
-    tag(ctx, X(q.s) - 30 * Math.min(1, laneH / 34), y, i, th);
+    drawCar(ctx, X(q.s), y, 0, laneColor(i), q.mph, Math.min(1, laneH / 34), LANE_STYLES[i], th.road);
   });
 }
 
@@ -187,11 +213,7 @@ function path(ctx, scene, lanes, r, th, t) {
     if (!run.ok) return;
     const n = normal(q.s);
     const cx = n.x + n.nx * off(i), cy = n.y + n.ny * off(i);
-    drawCar(ctx, cx, cy, n.a, laneColor(i), q.mph, Math.max(.5, Math.min(.8, roadPx / 30)));
-    // letter on the outside of the road, so overlapping cars stay distinguishable
-    const side = off(i) >= 0 ? 1 : -1;
-    const away = roadPx / 2 + 12 + (lanes.length === 3 && i === 1 ? 16 : 0);
-    tag(ctx, n.x + n.nx * side * away, n.y + n.ny * side * away, i, th);
+    drawCar(ctx, cx, cy, n.a, laneColor(i), q.mph, Math.max(.5, Math.min(.8, roadPx / 30)), LANE_STYLES[i], th.road);
   });
 }
 

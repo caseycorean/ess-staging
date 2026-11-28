@@ -4,7 +4,7 @@
 // Reads the working setup, with updates limited to explicit adoption.
 import { EXPERIMENTS, EXPERIMENT_KEYS, REPLAY_NOTE, NO_CHANGE, MATCHUPS, readiness, nextExperiments, publishedCompare, USUAL_ERROR_PCT, estimatedInputs, quickChanges, runLane, road, summarize, replayDuration, laneTags, laneVehicle, vehicleName, changeLabel, isChanged } from './runs.mjs';
 import { encodeState, decodeState, cleanParams, cleanLane, LIMITS, replayInputSuffix } from './share-state.mjs';
-import { createStage, laneColor } from './stage.mjs';
+import { createStage, laneColor, liveFigure, LANE_STYLES } from './stage.mjs';
 import { drawShareCard } from './share-card.mjs';
 import { installCatalog } from '../catalog.mjs';
 import { adoptWorking, getActive, modified, shareFragment, workingSnapshot } from '../configuration.mjs';
@@ -59,6 +59,7 @@ function initialState() {
   const active = getActive();
   const asked = query.get('car') || (!active && query.get('example'));
   const single = query.get('mode') === 'single';
+  const askedChange = query.get('compare') === 'change' || query.get('mode') === 'change';   // Menu: "Before and after one change"
   if (shared) {
     S.x = shared.x; S.params[shared.x] = shared.p; S.shared = true; S.picked = true;
     S.context = query.get('from') === 'build' ? 'Loaded from Build' : 'Shared or saved experiment';
@@ -84,14 +85,14 @@ function initialState() {
     S.a = { id: setup.id, setup: setup.id === 'custom' || setup.name || Object.keys(setup.base).length || modified(setup) ? setup : undefined, change: NO_CHANGE };
     S.context = `Working vehicle · ${active.mode === 'after' ? 'Modified' : 'Stock settings'}`;
   }
-  else if (single) {
+  else if (single || askedChange) {
     S.a = { id: 'camaro' };
     S.context = 'Example car';
   } else { applyMatchup(S.x, 0); return; }
   S.picked = true;
   S.bId = rival(S.a.id);
-  S.mode = single ? 'single' : query.get('compare') === 'change' ? 'change' : S.x === 'entry' ? 'technique' : S.x === 'exit' ? 'diff' : 'car';
-  if (S.mode === 'change' && asked) S.change = quickChanges(S.x, laneVehicle(S.a))[0]?.[0];
+  S.mode = single ? 'single' : askedChange ? 'change' : S.x === 'entry' ? 'technique' : S.x === 'exit' ? 'diff' : 'car';
+  if (S.mode === 'change') S.change = quickChanges(S.x, laneVehicle(S.a))[0]?.[0];
 }
 
 /** Load a demonstration matchup into the state (the visitor's own car choice, once made, is kept instead). */
@@ -170,6 +171,7 @@ let lastRuns = null, lastLanes = null, lastSummary = null, lastScene = null;
 const stage = createStage(canvas, {
   onTick(t, d, playing) {
     $('[data-clock]').textContent = `${t.toFixed(2)} s`;
+    if (lastScene) root.querySelectorAll('[data-live]').forEach(el => { el.textContent = liveFigure(lastScene, +el.dataset.live, t); });
     $('[data-scrub]').value = d ? Math.round(t / d * 1000) : 0;
     const b = $('[data-play]'); b.textContent = playing ? 'Pause' : t >= d && d > 0 ? 'Replay' : 'Play';
     b.setAttribute('aria-label', playing ? 'Pause' : t >= d && d > 0 ? 'Replay' : 'Play');
@@ -323,7 +325,7 @@ function renderResult(summary, runs) {
       const editable = lane.setup ?? newSetup(lane.id);
       const modify = '../experience/?via=replay&edit=original' + shareFragment({a: editable, aMode: lane.setup && modified(editable) ? 'after' : 'before', b: newSetup(rival(lane.id)), bMode: 'before', focus: 'a'}, 'build')
         + replayInputSuffix({x: S.x, p: S.params[S.x], lanes: lastLanes}, i, returnProject ?? '');
-      const basis = S.mode === 'change' ? (i === 0 ? 'Before · ' : 'After · ') : S.mode === 'car' ? `Car ${i === 0 ? 'A' : 'B'} · ` : '';
+      const basis = S.mode === 'change' ? (i === 0 ? 'Before · ' : 'After · ') : '';   // car mode: the name and lane colour already identify it (no repeated A/B labels)
       return `<li style="--rp-lane:${laneColor(i)}"><div><b>${basis}${esc(l.name)}${ranked && place(i) ? ` <em class="rp-place">${place(i)}</em>` : ''}</b>
         <div class="rp-fig">${l.ok && !incomplete ? measuredMetrics(l) : l.ok ? 'Inputs available' : 'No run'}</div><small>${esc(l.why)}</small>
         ${!l.ok ? `<a href="${esc(modify)}">Review and add vehicle inputs</a>` : ''}</div></li>`;
@@ -371,8 +373,13 @@ function run({ remember = true } = {}) {
   $('[data-rp-title]').textContent = EXPERIMENTS[S.x].label;
   $('[data-rp-crumb]').textContent = EXPERIMENTS[S.x].label;
   $('[data-rp-context]').textContent = S.context ? ' · ' + S.context : '';
+  // One stationary named legend (owner 28 Nov): colour, body style and lane position identify each car; live figures here.
+  const strip = road(S.x, p).kind === 'strip', n = summary.lanes.length;
+  const where = n < 2 ? [] : strip ? (n === 2 ? ['top lane', 'bottom lane'] : ['top lane', 'middle lane', 'bottom lane'])
+    : (n === 2 ? ['left side', 'right side'] : ['left side', 'centre', 'right side']);
   $('[data-stage-labels]').innerHTML = summary.lanes.map((lane, i) =>
-    `<span><i aria-hidden="true" style="background:${laneColor(i)}"></i>${esc(lane.name)}</span>`).join('');
+    `<span class="rp-key"><i aria-hidden="true" class="rp-swatch ${LANE_STYLES[i]}" style="--lane:${laneColor(i)}"></i>` +
+    `<b style="color:${laneColor(i)}">${esc(lane.name)}</b>${where[i] ? `<small>${where[i]}</small>` : ''}<em data-live="${i}"></em></span>`).join('');
   $('[data-play]').disabled = !runs.some(r => r.ok);
   $('[data-scrub]').disabled = !runs.some(r => r.ok);
   lastRuns = runs; lastLanes = ls; lastSummary = summary;

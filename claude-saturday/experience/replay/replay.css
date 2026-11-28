@@ -160,3 +160,27 @@
 .rp button.button{border-style:solid;border-width:1px;border-radius:99px;font-weight:700;cursor:pointer}
 @media (max-width:560px){.rp-head-actions .button.small{font-size:.8rem;padding-inline:.6rem}}
 .rp button.button.secondary{border-color:var(--rp-line,#9a9287)}
+
+/* White theme (owner 28 Nov, design/ess-white-replay-reference.html): light overhead stage, stationary named legend
+   with matching colours and live figures, no moving lane letters. Colours follow the shared tokens. */
+.rp{--replay-bg:#f7f6f3;--replay-road:#e7e3dc;--replay-edge:#a99c8c;--replay-text:var(--np-ink,#28343e);--replay-muted:#5d646a}
+.rp-stage{background:var(--replay-bg);border:1px solid var(--np-rule,#d9cbbb)}
+.rp-stage-labels{display:grid;gap:.25rem;padding:.55rem .7rem .35rem;background:#fff;border-bottom:1px solid var(--np-rule,#d9cbbb);color:var(--replay-text)}
+.rp-key{display:grid!important;grid-template-columns:auto minmax(0,1fr) auto;align-items:baseline;column-gap:.5rem;font-size:.88rem;line-height:1.3}
+.rp-key b{font-weight:700;grid-column:2;overflow-wrap:anywhere}
+.rp-key small{grid-column:2;color:var(--replay-muted);font-size:.78rem}
+.rp-key em{grid-column:3;grid-row:1;font-style:normal;font-variant-numeric:tabular-nums;color:var(--replay-text);font-size:.84rem;white-space:nowrap}
+.rp-key .rp-swatch{grid-row:1;align-self:center}
+.rp-swatch{display:inline-block;width:1.15rem!important;height:.62rem!important;border-radius:.25rem!important;border:2px solid var(--lane);background:#fff;flex:none}
+.rp-swatch.solid{background:var(--lane)}
+.rp-swatch.dashed{border-style:dashed}
+.rp-transport{background:#fff;color:var(--np-ink,#28343e);border-top:1px solid var(--np-rule,#d9cbbb)}
+.rp-play{background:var(--np-blue,#2c5a7e);color:#fff}
+.rp-transport input[type=range]{accent-color:var(--np-blue,#2c5a7e)}
+.rp-rate button{color:var(--np-ink,#28343e);border-color:var(--np-rule,#d9cbbb);background:#fff}
+.rp-rate button[aria-pressed=true]{background:var(--np-ink,#28343e);color:#fff;border-color:var(--np-ink,#28343e)}
+.rp-result{background:#fff}
+.rp-compare{background:var(--np-soft,#f7f5f2)}
+.rp-exps button[aria-selected=true],.rp-chips button[aria-pressed=true],.rp-modes button[aria-pressed=true]{background:var(--np-blue,#2c5a7e);border-color:var(--np-blue,#2c5a7e)}
+/* tap targets: every replay control at least 44 px */
+.rp .rp-chips button,.rp .rp-modes button,.rp .rp-rate button,.rp .rp-exps button{min-height:44px}

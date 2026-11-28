@@ -16,7 +16,7 @@ t.addEventListener('click',o);c.addEventListener('click',x);document.addEventLis
 
   function syncSection() {
     const view = document.body.dataset.labView;
-    const current = view === 'garage' ? 'My Garage' : view === 'learn' ? 'Learn' : header.dataset.essCurrent;
+    const current = { garage: 'My Garage', learn: 'Learn & Explore', compare: 'Compare', build: 'Build', performance: 'Test', tools: 'Test' }[view] ?? header.dataset.essCurrent;
     for (const link of sectionLinks) {
       if (link.dataset.essSection === current) link.setAttribute('aria-current', 'true');
       else link.removeAttribute('aria-current');
