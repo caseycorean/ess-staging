@@ -153,7 +153,8 @@ export function readFragment(hash) {
     const raw = matched[1] === '1' ? JSON.parse(decodeURIComponent(matched[3])) : decodePayload(matched[3]);
     const keys = matched[1] === '1' ? ['a', 'b'] : lanes(raw);
     const tool = raw.tool;
-    if (!keys.includes('a') || !keys.includes('b') || !keys.includes(raw.focus) ||
+    // One-car links (Car A only) are valid: two-car modes never require an automatically chosen Car B.
+    if (!keys.includes('a') || (matched[1] === '1' && !keys.includes('b')) || !keys.includes(raw.focus) ||
         (raw.event !== undefined && !['strip', 'oval'].includes(raw.event)) ||
         (tool !== undefined && (!tool || ![tool.brake, tool.lateral].every(n => Number.isFinite(n) && n >= 0 && n <= 1.2)))) return invalid;
     const state = {focus: raw.focus, ...(raw.event ? {event: raw.event} : {}),

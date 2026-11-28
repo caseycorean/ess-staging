@@ -105,8 +105,9 @@ const lib = slug => library?.find(x => x.slug === slug);
 function labHref(view = 'build') {
   const a = setup(), mod = isModified();
   const other = state.compare[0] && lib(state.compare[0])?.labId;
-  const b = other && vehicles[other] ? newSetup(other) : newSetup(id);
-  const st = { a, b, aMode: mod ? 'after' : 'before', bMode: 'before', focus: 'a' };
+  // Car B only when the visitor chose a car to compare, or as the stock car behind their own changes (selection rule C).
+  const b = other && vehicles[other] ? newSetup(other) : mod ? newSetup(id) : null;
+  const st = { a, aMode: mod ? 'after' : 'before', ...(b ? { b, bMode: 'before' } : {}), focus: 'a' };
   if (view === 'compare-strip') return new URL('?via=reference' + shareFragment({ ...st, event: 'strip' }, 'compare'), labRoot).href;
   return new URL('?via=reference' + shareFragment(st, view), labRoot).href;
 }

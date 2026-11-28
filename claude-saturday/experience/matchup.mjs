@@ -60,6 +60,16 @@ export function comparisonResults(entries, oval) {
     }).join('')}</div>`;
 }
 
+// Selection rule C: two-car mode opens with Car B empty. The visitor picks a second car, or compares a change to Car A.
+function secondCarSlot(entry) {
+  return `<div class="lineup-car lineup-empty car-b" data-empty-lane="b">
+    <div class="pair-grid"><div class="vehicle-select"><span>${labelLane('b')}</span>
+      <button type="button" class="vehicle-choose" data-open-catalog data-vehicle-key="b" aria-haspopup="dialog" aria-label="Choose vehicle for ${labelLane('b')}">Choose a second car</button></div></div>
+    <p>Choose a second car — or compare against a change to ${escape(setupName(entry.setup))}.</p>
+    <div class="actions"><button class="button secondary small" data-action="compare-change">Compare a change to this car</button></div>
+  </div>`;
+}
+
 function laneEditor(entry) {
   const {key, setup, mode} = entry;
   return `<div class="lineup-car car-${key}">
@@ -68,7 +78,7 @@ function laneEditor(entry) {
     ${setup.conditions ? `<p class="quiet small" data-lane-conditions>Tires: ${escape(setup.conditions.customMu != null ? 'own friction μ ' + fmt(setup.conditions.customMu, 2) : (tireLabels[setup.conditions.tire]?.label ?? 'stock class'))} · ${escape(surfaceLabels[setup.conditions.surface ?? 'dryAsphalt'].label)} · grip μ ${fmt(entry.value.grip, 2)}</p>` : ''}
     <div class="actions"><button class="button secondary small" data-edit="${key}">Build ${labelLane(key)}</button>
     <button class="button secondary small" data-use-lane="${key}">Use ${labelLane(key)}</button>
-    ${['c', 'd'].includes(key) ? `<button class="button plain small" data-drop-lane="${key}">Remove ${labelLane(key)}</button>` : ''}</div>
+    ${key !== 'a' ? `<button class="button plain small" data-drop-lane="${key}">Remove ${labelLane(key)}</button>` : ''}</div>
   </div>`;
 }
 
@@ -117,6 +127,8 @@ export function racePanel(state, entries) {
     <div class="actions"><button type="button" class="button primary" data-action="reveal-replay" ${playable ? '' : 'disabled'}>
       Watch the ${oval ? 'test-oval' : 'quarter-mile'} replay</button></div>
     <div id="race-results">${comparisonResults(entries, oval)}</div>
+    ${entries.length === 1 ? `<div class="actions second-car-prompt"><button type="button" class="button secondary small" data-open-catalog data-vehicle-key="b" aria-haspopup="dialog">Choose a second car</button>
+      <button type="button" class="button secondary small" data-action="compare-change">Compare a change to this car</button></div>` : ''}
     <div class="actions"><button class="button secondary small" type="button" data-action="save-comparison" ${playable ? '' : 'disabled'}>Save comparison</button>
     <span data-comparison-saved role="status"></span></div>
     ${quickTune(state, entries)}
@@ -152,9 +164,9 @@ export function compare(state, entries) {
     <div class="phase2-compare-grid">
       ${racePanel(state, entries)}
       <div class="stack lineup-stack">
-        <details open class="panel content-panel" id="lineup-panel" data-details="lineup"><summary><strong>Lineup · ${entries.length} cars</strong></summary>
-          <div class="lineup-grid">${entries.map(laneEditor).join('')}</div>
-          ${noSlot ? '<p class="quiet small">Four cars in this comparison.</p>' : '<div class="actions"><button class="button secondary" data-action="add-car">Add competitor</button><button class="button secondary" data-action="duplicate">Duplicate selected setup</button></div>'}
+        <details open class="panel content-panel" id="lineup-panel" data-details="lineup"><summary><strong>Lineup · ${entries.length} car${entries.length === 1 ? '' : 's'}</strong></summary>
+          <div class="lineup-grid">${entries.map(laneEditor).join('')}${entries.length === 1 ? secondCarSlot(entries[0]) : ''}</div>
+          ${noSlot ? '<p class="quiet small">Four cars in this comparison.</p>' : entries.length === 1 ? '' : '<div class="actions"><button class="button secondary" data-action="add-car">Add competitor</button><button class="button secondary" data-action="duplicate">Duplicate selected setup</button></div>'}
           <p class="quiet small" id="active-feedback" role="status"></p>
         </details>
         <section class="panel content-panel">
@@ -167,8 +179,10 @@ export function compare(state, entries) {
             oval ? 'The synthetic oval has two 520 ft straights and two 200 ft radius turns. The flying lap starts at speed. The solver limits corner speed by grip and brakes for the next turn. Gears are idealized. Suspension and transient handling are outside this model. Turn speed depends only on the grip coefficient here, so weight changes show up only through acceleration out of the turns, not corner speed or braking.' :
             'The replay and main results start from standstill. The model estimates launch grip by tire class for selected references, accounts for clutch slip and rotating inertia, and uses a generic converter and shift time for automatics. The estimates are best used to compare changes. Test surface, exact tires and launch technique affect real results.')}
           ${oval ? '' : `<details class="explain"><summary>Published test checkpoints and timing</summary>
-            ${metricTable([['0–60 mph', a.test60, b.test60, 's', 1], ['Quarter mile', a.testEt, b.testEt, 's', 1],
-              ['Reported trap', a.testTrap, b.testTrap, 'mph', 1]], ['Car A stock', 'Car B stock'], true)}
+            ${b ? metricTable([['0–60 mph', a.test60, b.test60, 's', 1], ['Quarter mile', a.testEt, b.testEt, 's', 1],
+              ['Reported trap', a.testTrap, b.testTrap, 'mph', 1]], ['Car A stock', 'Car B stock'], true) :
+              `<ul class="quiet small">${[['0–60 mph', a.test60, 's'], ['Quarter mile', a.testEt, 's'], ['Reported trap', a.testTrap, 'mph']].map(([label, value, unit]) =>
+                `<li>${label}: ${Number.isFinite(value) ? fmt(value, 1) + ' ' + unit : 'no published test figure'}</li>`).join('')}</ul>`}
             <p>Road-test times apply to the recorded stock car and conditions. For reference, the current model with one foot of rollout estimates ${entries.slice(0, 2).map(({key,run}) => `${labelLane(key)} ${fmt(run.magazine?.et, 2)} s`).join(' · ')}. Modeled finish speed is instantaneous.</p></details>`}
           ${explanation('Why gearing changes acceleration', 'A shorter gear multiplies torque more, but reaches shift RPM sooner. A shift can use up the time gained from shorter gearing. Tire diameter changes both leverage and speed at each RPM.')}
           <details class="explain" data-details="lineup-inputs"><summary>Inputs and evidence for each car</summary>

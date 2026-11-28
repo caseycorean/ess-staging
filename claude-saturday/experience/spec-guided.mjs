@@ -67,7 +67,7 @@ const actions = document.querySelector('.sg-hero .action-row');
 const plan = id && document.createElement('a');
 function planHref() {
   const url = href('../../plan/?car=' + encodeURIComponent(id));
-  return isModified() ? url + shareFragment({a: setup(), aMode: 'after', b: newSetup(id), bMode: 'before', focus: 'a'}, 'build') : url;
+  return isModified() ? url + shareFragment({a: setup(), aMode: 'after', focus: 'a'}, 'build') : url;
 }
 if (id && actions) {
   const use = document.createElement('button');
@@ -132,8 +132,9 @@ const lib = slug => library?.find(x => x.slug === slug);
 function labHref(view = 'build', other) {
   const a = setup(), mod = isModified();
   const o = other && lib(other)?.labId;
-  const b = o && vehicles[o] ? newSetup(o) : newSetup(id);
-  const st = { a, b, aMode: mod ? 'after' : 'before', bMode: 'before', focus: 'a' };
+  // Car B only when the visitor chose a car to compare, or as the stock car behind their own changes (selection rule C).
+  const b = o && vehicles[o] ? newSetup(o) : mod ? newSetup(id) : null;
+  const st = { a, aMode: mod ? 'after' : 'before', ...(b ? { b, bMode: 'before' } : {}), focus: 'a' };
   if (view === 'compare-strip') return new URL('?via=reference' + shareFragment({ ...st, event: 'strip' }, 'compare'), labRoot).href;
   return new URL('?via=reference' + shareFragment(st, view), labRoot).href;
 }

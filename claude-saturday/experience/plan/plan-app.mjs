@@ -212,7 +212,7 @@ function missingInputs(vehicle) {
   if (!keys.length) return { reason: 'This setup is missing an input the models need. Check it in Build or choose a reference car.' };
   const setup = vehicle.setup ?? newSetup(vehicle.id);
   const editHref = '../experience/?via=plan&edit=original' + shareFragment({ a: setup, aMode: vehicle.setup && vehicle.mode === 'after' ? 'after' : 'before',
-    b: newSetup(vehicle.id), bMode: 'before', focus: 'a' }, 'build');
+    focus: 'a' }, 'build');
   return { reason: `This car’s record is missing ${missingText(keys).toLowerCase()}, so the Plan tests can’t run on it yet. Add each value from a published source or your own measurement (an estimate stays labeled as one), or choose a reference car.`,
     missing: keys, editHref };
 }

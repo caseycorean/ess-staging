@@ -3,7 +3,7 @@ import "./lab-measurement.mjs";
 import { track } from './measurement.mjs';
 import { vehicles, vehicleIds, customEstimates } from './vehicles.mjs';
 import { resolve, massIssue, choices, cleanSetup, newSetup, presets, validValue, usableSetup, setComponent, overlappingInstallation } from './models.mjs';
-import { example, clone, modified, shareFragment, readFragment, getSaved, saveBuild, getGarage, saveToGarage, removeFromGarage, shareResult, getActive, useConfig, workingSnapshot, laneKeys, lanes, labelLane, modeOf } from './configuration.mjs';
+import { clone, modified, shareFragment, readFragment, getSaved, saveBuild, getGarage, saveToGarage, removeFromGarage, shareResult, getActive, useConfig, workingSnapshot, laneKeys, lanes, labelLane, modeOf } from './configuration.mjs';
 import { home, build, toolsView, learn, inputGroups, toolResults } from './views.mjs';
 import { fmt, delta, numberField } from './ui.mjs';
 import { compare, matchupEntries, comparisonResults, liveGrid, resultTime, setupName, quickImpact } from './matchup.mjs';
@@ -53,7 +53,8 @@ function initialState(useDraft = true) {
       // The standalone lab also works with browser storage disabled.
     }
   }
-  return selected ? {...example(), a: selected.setup, aMode: selected.mode} : {...example(), a: newSetup('camaro')};
+  // Selection rule C (visitor-value review): Car A is the working vehicle (or the Lab's starting car); Car B is never filled automatically.
+  return selected ? {a: selected.setup, aMode: selected.mode, focus: 'a'} : {a: newSetup('camaro'), aMode: 'before', focus: 'a'};
 }
 let state = initialState();
 const entryUrl = new URL(location.href);
@@ -146,7 +147,7 @@ function applyLocation() {
     sharedLinkNotice = 'This experiment link could not be restored. The default matchup is ready to try.';
   } else {
     sharedLinkNotice = '';
-    if (query.get('custom') === '1' && route.view === 'build') state = {...example(), a:newSetup('custom')};
+    if (query.get('custom') === '1' && route.view === 'build') state = {a:newSetup('custom'), aMode:'before', focus:'a'};
     if (route.view === 'compare' && query.get('event') === 'oval') state.event = 'oval';
   }
   render(route.view);
@@ -393,11 +394,11 @@ app.addEventListener('ess:vehicle-selected', event => {
   const key = ['focus', 'garage', 'start'].includes(target) ? state.focus : target;
   const {id, template} = event.detail;
   const previous = state[key];
-  if (id === previous.id && !template && target !== 'garage') {
+  if (previous && id === previous.id && !template && target !== 'garage') {
     if (target === 'start') navigate('build');
     return;
   }
-  if ((modified(previous) || previous.name || Object.keys(previous.base).length) && !['garage', 'start'].includes(target) &&
+  if (previous && (modified(previous) || previous.name || Object.keys(previous.base).length) && !['garage', 'start'].includes(target) &&
       !window.confirm('Replace the current experiment in this lane? Your saved builds stay available.')) return;
   state[key] = newSetup(id);
   state[key + 'Mode'] = 'before';
@@ -1021,6 +1022,15 @@ document.addEventListener('click', event => {
     case 'add-car': {
       const available = vehicleIds.find(id => lanes(state).every(k => state[k].id !== id)) || vehicleIds[0];
       if (addLane(newSetup(available))) render(view, true);
+      break;
+    }
+    case 'compare-change': {
+      // Car B starts as a copy of Car A (same mode); the visitor changes it in Build, then returns to Compare.
+      const source = state.a;
+      if (!addLane(source, modeOf(state, 'a'))) break;
+      state.focus = laneKeys.filter(k => state[k]).at(-1);
+      navigate('build');
+      speak(labelLane(state.focus) + ' is a copy of ' + setupName(source) + '. Make a change, then choose Compare.');
       break;
     }
     case 'duplicate':

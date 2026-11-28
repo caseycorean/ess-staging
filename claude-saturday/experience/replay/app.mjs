@@ -341,7 +341,7 @@ function renderResult(summary, runs) {
     <ul class="rp-lanes-out">${indices.map(i => {
       const l = summary.lanes[i], lane = lastLanes[i];
       const editable = lane.setup ?? newSetup(lane.id);
-      const modify = '../experience/?via=replay&edit=original' + shareFragment({a: editable, aMode: lane.setup && modified(editable) ? 'after' : 'before', b: newSetup(rival(lane.id)), bMode: 'before', focus: 'a'}, 'build')
+      const modify = '../experience/?via=replay&edit=original' + shareFragment({a: editable, aMode: lane.setup && modified(editable) ? 'after' : 'before', focus: 'a'}, 'build')
         + replayInputSuffix({x: S.x, p: S.params[S.x], lanes: lastLanes}, i, returnProject ?? '');
       const basis = S.mode === 'change' ? (i === 0 ? 'Before · ' : 'After · ') : '';   // car mode: the name and lane colour already identify it (no repeated A/B labels)
       return `<li style="--rp-lane:${laneColor(i)}"><div><b>${basis}${esc(l.name)}${ranked && place(i) ? ` <em class="rp-place">${place(i)}</em>` : ''}</b>
