@@ -1,0 +1,10 @@
+{
+  "website_commit": "b6534cf601d9a41838c53e9e72cbe8a337b0d80e",
+  "branch": "claude/peak-at-shift",
+  "local_changes": false,
+  "built": "2026-11-28 14:03 PST",
+  "source_note": "",
+  "pages": 143,
+  "editorial_review": false,
+  "notes": "Unlisted development site. noindex on every page, robots.txt disallows all, no sitemap, no analytics."
+}
