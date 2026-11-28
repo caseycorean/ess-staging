@@ -92,7 +92,24 @@ function initialState() {
   S.picked = true;
   S.bId = rival(S.a.id);
   S.mode = single ? 'single' : askedChange ? 'change' : S.x === 'entry' ? 'technique' : S.x === 'exit' ? 'diff' : 'car';
-  if (S.mode === 'change') S.change = quickChanges(S.x, laneVehicle(S.a))[0]?.[0];
+  // Owner 28 Nov: no imposed comparison car. A working vehicle opens on its own unless two cars were asked for;
+  // when they were, Car B is marked as a suggestion to replace.
+  if (S.mode === 'car' && active && !asked) {
+    if (query.get('mode') === 'two') S.suggestedB = true; else S.mode = 'single';
+  }
+  if (S.mode === 'change') S.change = biggestChange(S.x, S.a);
+}
+
+/** The quick change that moves this car's result the most (so "Before and after" never opens on a dead heat). */
+function biggestChange(x, a) {
+  const options = quickChanges(x, laneVehicle(a));
+  try {
+    const base = runLane(x, S.params[x], { ...a, change: NO_CHANGE });
+    if (!base.ok) return options[0]?.[0];
+    const size = r => r.ok ? Math.abs((r.time ?? 0) - (base.time ?? 0)) + Math.abs((r.distance ?? 0) - (base.distance ?? 0)) / 100 : -1;
+    return options.map(([c]) => [c, size(runLane(x, S.params[x], { ...a, change: { ...NO_CHANGE, ...c } }))])
+      .sort((p, q) => q[1] - p[1])[0]?.[0] ?? options[0]?.[0];
+  } catch { return options[0]?.[0]; }
 }
 
 /** Load a demonstration matchup into the state (the visitor's own car choice, once made, is kept instead). */
@@ -202,7 +219,7 @@ function renderCompare(ls) {
   const [first, second] = ls;
   const openNumbers = $('[data-numbers]')?.open;
   let body = '';
-  if (S.mode === 'car') body = `<div class="rp-lanes">${carButton('a', first, 'Change Car A')}<span class="rp-vs">vs</span>${carButton('b', second, 'Change Car B')}</div>`;
+  if (S.mode === 'car') body = `<div class="rp-lanes">${carButton('a', first, 'Change Car A')}<span class="rp-vs">vs</span>${carButton('b', second, S.suggestedB ? 'Suggested · choose Car B' : 'Change Car B')}</div>`;
   else {
     body = `<div class="rp-lanes">${carButton('a', first, 'Choose vehicle')}</div>`;
     if (S.mode === 'technique' || S.mode === 'diff') body += `<p class="rp-note">${S.mode === 'technique' ? 'Trail braking (easing off the brakes while turning in) against braking only in a straight line, on the same car.' : 'Open, limited-slip and locked differentials on the same car.'}</p>`;
@@ -281,6 +298,7 @@ function setFormat(mode) {
       S.aChange = current.change;
       S.aDiff = current.diff;
       if (S.bId === current.id) { S.bId = rival(current.id); S.bSetup = S.bChange = S.bDiff = undefined; }
+      if (mode === 'car' && S.suggestedB !== false) S.suggestedB = true;   // Car B stays a labelled suggestion until chosen
     }
   }
   S.mode = mode;
@@ -499,7 +517,7 @@ root.addEventListener('ess:vehicle-selected', e => {
   const id = e.detail?.id; if (!lane || !Object.hasOwn(vehicles, id)) return;
   const current = lastLanes[lane === 'b' ? 1 : 0];
   if (id === current?.id) return;
-  if (lane === 'b') { S.bId = id; S.bSetup = S.bChange = S.bDiff = undefined; }
+  if (lane === 'b') { S.bId = id; S.suggestedB = false; S.bSetup = S.bChange = S.bDiff = undefined; }
   else {
     S.a = {id}; S.aChange = S.aDiff = S.change = S.variantSetup = S.variantDiff = undefined;
     S.singleLane = undefined; S.singleFromChange = false;
