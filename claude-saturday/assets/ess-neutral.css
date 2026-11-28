@@ -445,3 +445,5 @@ body[data-ess-tone=neutral][data-ess-tone]{
 .ess-directory-close:focus:not(:focus-visible){outline:none}
 /* Simulate: all six test tabs visible (wrap instead of hidden sideways scroll) */
 .sim-tabs{flex-wrap:wrap;overflow-x:visible}
+/* remaining controls under 44 px: Simulate segment buttons, Replay share buttons */
+.sim-seg button,.rp-share button{min-height:44px}
