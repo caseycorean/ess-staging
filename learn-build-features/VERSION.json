@@ -1,10 +1,10 @@
 {
-  "website_commit": "6a60fd7981821f2e577a34d635a4d684f46d09a8",
+  "website_commit": "85abbede47870845c988c54e21c874ee6d2ca3ad",
   "branch": "claude/editorial-features",
   "local_changes": true,
-  "built": "2026-11-28 15:19 PST",
-  "source_note": "claude/editorial-features 6a60fd7",
-  "pages": 156,
+  "built": "2026-11-28 15:58 PST",
+  "source_note": "claude/editorial-features 85abbed (Herb Adams feature added; other pages as 6a60fd7)",
+  "pages": 157,
   "editorial_review": false,
   "notes": "Unlisted development site. noindex on every page, robots.txt disallows all, no sitemap, no analytics."
 }
