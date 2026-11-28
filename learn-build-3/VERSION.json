@@ -1,0 +1,10 @@
+{
+  "website_commit": "14880d96c13198fff14bd6e97adb4eb3891f5324",
+  "branch": "claude/learn-build",
+  "local_changes": true,
+  "built": "2026-11-28 14:18 PST",
+  "source_note": "claude/learn-build 14880d9 = RC 4d16eb4 + Learn/Build + convergence + final pass",
+  "pages": 153,
+  "editorial_review": false,
+  "notes": "Unlisted development site. noindex on every page, robots.txt disallows all, no sitemap, no analytics."
+}
