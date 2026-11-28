@@ -72,10 +72,12 @@ const supplements = {
     front: estimate(.44, 'Illustrative front load for a mid-engine GT.'),
   },
   corvette: { cda: estimate(7, 'Illustrative drag area.') },
-  miata: { front: estimate(.51, 'Illustrative NA Miata front share.'), diameter: estimate(23.1, 'Representative NA tire diameter.'), redline: estimate(7000, 'Illustrative shift ceiling.') },
+  // Estimated inputs come from the full 1990 record (see unifiedDemos below); the factory tire is sourced here.
+  miata: { tire: field('185/60R14', 'Moss Motors, 1990 Mazda MX-5 Miata car specifications', 'https://mossmiata.com/miata-1990') },
   gto: { front: estimate(.55, 'Illustrative US GTO front share.'), cda: estimate(8, 'Illustrative drag area.') },
 };
 
+const unifiedDemos = new Set(['miata']);
 export const vehicleIds = ['firebird', 'mustang', 'camaro', 'fiero', 'corvette', 'miata', 'gto'];
 const v1Extras = {
   camaro: { name: '1991 Camaro Z28', trim: 'Third-gen LB9 · 5-speed · C/D test car' },
@@ -187,6 +189,12 @@ for (const id of vehicleIds) {
   if (demoVehicles[id].ref && catalog[demoVehicles[id].ref]) {
     const {values, choices} = resolveReference(demoVehicles[id].ref);
     for (const key of ['archFront','archRear']) if (values[key]) demoVehicles[id].data[key] = values[key];
+    // The picker's demo car and the article/spec-page record must run on the same inputs (Claude, 28 Nov): the
+    // demo's generic placeholders (CG 20 in, 7.5 ft² drag, example springs) gave the '1990 Mazda Miata' in the picker
+    // different estimates from the exact configuration the 0–60 article links. Sourced demo values stay; every
+    // estimated or placeholder value takes the shared resolver's value for the full record.
+    if (unifiedDemos.has(id)) for (const [key, value] of Object.entries(values))
+      if (!['published', 'manufacturer', 'independent_test'].includes(demoVehicles[id].data[key]?.[1])) demoVehicles[id].data[key] = value;
     demoVehicles[id].choices = choices;
   }
   demoVehicles[id].data.drivetrain = ['RWD', 'published', layoutNames[layout]];

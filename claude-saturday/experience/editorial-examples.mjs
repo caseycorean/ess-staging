@@ -23,7 +23,7 @@ const clocks = document.querySelector('[data-clock-example]');
 if (clocks) {
   const switchStart = clocks.querySelector('[data-rollout-clock]');
   const reading = clocks.querySelector('[data-0-60-reading]');
-  const update = () => { reading.textContent = switchStart.checked ? '8.74 s' : '9.11 s'; };
+  const update = () => { reading.textContent = switchStart.checked ? '8.93 s' : '9.27 s'; };
   switchStart.addEventListener('change', update);
   update();
   clocks.hidden = false;
