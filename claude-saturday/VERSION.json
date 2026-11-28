@@ -1,9 +1,9 @@
 {
-  "website_commit": "f7801a89eeccd0a06eabff3726bea5a95b52310b",
+  "website_commit": "7fb75048f85a6b02f85ca10863796f1da773f2f1",
   "branch": "claude/saturday-convergence",
   "local_changes": true,
-  "built": "2026-11-28 10:38 PST",
-  "source_note": "checkpoint 2 f7801a8: light captures, Test entrances, no imposed Car B",
+  "built": "2026-11-28 10:45 PST",
+  "source_note": "checkpoint 4 7fb7504: terminology, rear controls, compact intents",
   "pages": 152,
   "editorial_review": false,
   "notes": "Unlisted development site. noindex on every page, robots.txt disallows all, no sitemap, no analytics."

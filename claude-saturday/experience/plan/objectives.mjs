@@ -106,7 +106,7 @@ export const OBJECTIVES = {
     name: 'Reduce polar moment', short: 'Polar moment', metric: null,
     question: 'How much of the car’s mass sits far from its centre (bumpers, engine overhang, fuel, battery), and how much faster would it change direction with that mass moved inward?',
     learn: [
-      ['Mass moment of inertia (Vehicle Lab)', '../experience/#learn', 'Each part adds mass × distance² about the car’s centre.'],
+      ['Mass moment of inertia (Build)', '../experience/#learn', 'Each part adds mass × distance² about the car’s centre.'],
       ['What 50/50 really means', '../articles/weight-distribution-50-50/', 'Two cars with the same balance can have very different inertia.'],
       ['Balance & CG Builder', '../tools/cg-builder/', 'Work out where parts sit, as a first step to an inertia estimate.'],
     ],

@@ -56,10 +56,10 @@ for (const panel of document.querySelectorAll('[data-ess-vehicle]')) {
   panel.innerHTML = `<details><summary>Vehicle configuration <span data-active-name></span></summary>
     <div class="ess-selector-fields">${vehicleSelector('Reference vehicle', selected?.setup.id ?? state.a.id, {name: selected ? setupName(selected.setup) : 'Choose your car'})}
     ${saved ? '<button type="button" class="btn-small" data-apply="saved">Use my saved build</button>' : ''}</div>
-    <p class="hint">Reference estimates are editable in Vehicle Lab. Your active configuration follows you across ESS on this browser.</p>
+    <p class="hint">Reference estimates are editable in Build. Your active configuration follows you across ESS on this browser.</p>
     </details>
     <p class="hint" data-feedback role="status"></p>
-    <a class="ess-config-link" href="${escape(labRoot)}#${target}">${isArticle ? 'Try it in Vehicle Lab' : 'Edit in Vehicle Lab'}</a>`;
+    <a class="ess-config-link" href="${escape(labRoot)}#${target}">${isArticle ? 'Try it on a car' : 'Edit in Build'}</a>`;
 
   const picker = panel.querySelector('[data-open-catalog]');
   const feedback = panel.querySelector('[data-feedback]');
@@ -74,7 +74,7 @@ for (const panel of document.querySelectorAll('[data-ess-vehicle]')) {
     activeName.textContent = ' · ' + name;
     picker.textContent = name;
     const qualifier = mode === 'after' ? 'modified' : Object.keys(setup.base).length ? 'original' : 'stock-based';
-    feedback.textContent = `${qualifier[0].toUpperCase() + qualifier.slice(1)} ${indicateActive ? 'active setup' : 'setup from link'}. ${filledMessage[tool] ?? 'Open Vehicle Lab for the interactive tools.'}${hasMissing?.length ? ' Existing calculator inputs retained for: ' + hasMissing.join(', ') + '.' : ''}`;
+    feedback.textContent = `${qualifier[0].toUpperCase() + qualifier.slice(1)} ${indicateActive ? 'active setup' : 'setup from link'}. ${filledMessage[tool] ?? 'Open Build for the interactive tools.'}${hasMissing?.length ? ' Existing calculator inputs retained for: ' + hasMissing.join(', ') + '.' : ''}`;
   };
 
   panel.addEventListener('click', event => {
@@ -84,7 +84,7 @@ for (const panel of document.querySelectorAll('[data-ess-vehicle]')) {
     const mode = modified(s) ? 'after' : 'before';
     const carried = useConfig(s, mode);
     setConfig(s, mode, undefined, carried);
-    if (!carried) feedback.append(' Use the Vehicle Lab link to carry this setup.');
+    if (!carried) feedback.append(' Use the Build link to carry this setup.');
 
   });
 

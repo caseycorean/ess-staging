@@ -218,7 +218,7 @@ function mountAll() {
     try {
       el.innerHTML = journeyHtml(el.dataset.essJourney, el.dataset.labRoot || '../experience/');
     } catch (error) {
-      el.innerHTML = `<p><a href="${escape(el.dataset.labRoot || '../experience/')}">Open the Vehicle Lab</a></p>`;
+      el.innerHTML = `<p><a href="${escape(el.dataset.labRoot || '../experience/')}">Try it on a car</a></p>`;
     }
   }
 }

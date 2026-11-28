@@ -174,7 +174,7 @@ function modelLine(c) {
   if (!isModified()) return `<p class="sg-model">ESS model estimate, stock: 0–60 mph ${stockNum(c.rm.magazine.zeroTo60)} · quarter mile ${stockNum(c.rm.magazine.et)}</p>` + roadTestHtml(c);
   return `<p class="sg-model">ESS model: 0–60 mph ${stockNum(c.rs?.magazine.zeroTo60)} → ${modNum(c.rm.magazine.zeroTo60)} ${delta(c.rs?.magazine.zeroTo60, c.rm.magazine.zeroTo60)} · quarter mile ${stockNum(c.rs?.magazine.et)} → ${modNum(c.rm.magazine.et)} ${delta(c.rs?.magazine.et, c.rm.magazine.et)}</p>`;
 }
-const CAT = { article: ['cat-found', 'Article'], tool: ['cat-data', 'Calculator'], lab: ['cat-test', 'Vehicle Lab'], vehicle: ['cat-notes', 'Vehicle'], plan: ['cat-data', 'Plan'] };
+const CAT = { article: ['cat-found', 'Article'], tool: ['cat-data', 'Calculator'], lab: ['cat-test', 'Build'], vehicle: ['cat-notes', 'Vehicle'], plan: ['cat-data', 'Plan'] };
 const deeper = links => `<div class="sg-deeper"><div class="section-label">Go deeper</div><ul>${links.map(([kind, url, label, why]) => `<li class="${CAT[kind][0]}"><span class="sg-cat-l">${CAT[kind][1]}</span><a href="${esc(url)}">${esc(label)}</a><span>${esc(why)}</span></li>`).join('')}</ul></div>`;
 const qLink = (q, t) => `<a href="#explore" data-sg-q="${q}">${esc(t)}</a>`;
 const estTag = k => est(k) ? ' <span class="sg-est">estimate</span>' : '';
@@ -256,7 +256,7 @@ E.power = {
       <div data-ppw></div>
       <label class="sg-ctl"><span>Try more or less power <output data-o="pct" class="c-mod">${sign(pct)}%</output></span><input type="range" min="-20" max="60" step="5" value="${pct}" data-in="pct"></label>
       <div data-out></div>
-      ${deeper([['lab', labHref('build'), 'Swap the engine in the Vehicle Lab', 'Try another engine package on this car.'], ['article', href('../../articles/traction-circle/'), 'Grip is a budget', 'Why extra power first shows up as wheelspin.']])}`;
+      ${deeper([['lab', labHref('build'), 'Swap the engine in Build', 'Try another engine package on this car.'], ['article', href('../../articles/traction-circle/'), 'Grip is a budget', 'Why extra power first shows up as wheelspin.']])}`;
   },
   bind(b) {
     b.querySelector('[data-in="rpm"]').oninput = e => { state.rpm = +e.target.value; persist(); this.refresh(b); };
@@ -365,7 +365,7 @@ E.gearing = {
       <div data-ladder></div>
       <label class="sg-ctl"><span>Shift rpm <output data-o="rl" class="${state.tune.redline ? 'c-mod' : 'c-stock'}">${fx(rl)}</output>${estTag('redline')}</span><input type="range" min="${Math.max(3000, Math.round(s.hpRpm / 100) * 100)}" max="${Math.min(7500, Math.round(s.hpRpm * 1.6 / 100) * 100)}" step="100" value="${rl}" data-in="rl"></label>
       <div data-out></div>
-      ${deeper([['lab', labHref('performance'), 'Gearing and grip in the Vehicle Lab', 'Each gear against the tires, with this configuration.'], ['plan', href('../../plan/'), 'Plan your build', 'Turn a goal into changes you can test.']])}`;
+      ${deeper([['lab', labHref('performance'), 'Gearing and grip, gear by gear', 'Each gear against the tires, with this configuration.'], ['plan', href('../../plan/'), 'Plan your build', 'Turn a goal into changes you can test.']])}`;
   },
   bind(b) {
     for (const x of b.querySelectorAll('[data-fd]')) x.onclick = () => { const s = stockV(), r = +x.dataset.fd; if (Math.abs(r - s.finalDrive) < .005) delete state.tune.finalDrive; else state.tune.finalDrive = r; state.last = 'finalDrive';
@@ -471,7 +471,7 @@ E.plan = {
   html: () => `<p class="sg-lede">Common first changes, run through the same model one at a time and in the order that pays off most for <i>this</i> car${isModified() ? ' as you have configured it' : ''}. Each step is tested on top of the ones before it, because changes interact: grip, gearing and power limit each other.</p>
     <div data-plan></div>
     <p class="sg-note">Straight-line acceleration only. The ranking says nothing about cost, handling, reliability or legality, and it inherits every estimate this car’s model uses.</p>
-    ${deeper([['plan', href('../../plan/'), 'Plan your build', 'Start from a goal (grip, turn-in, ride, weight) and get steps you can test.'], ['lab', labHref('build'), 'Build it in the Vehicle Lab', 'Enter real part weights, positions and power figures.']])}`,
+    ${deeper([['plan', href('../../plan/'), 'Plan your build', 'Start from a goal (grip, turn-in, ride, weight) and get steps you can test.'], ['lab', labHref('build'), 'Build it', 'Enter real part weights, positions and power figures.']])}`,
   bind(b) { b.addEventListener('click', e => { const a = e.target.closest('[data-apply-plan]'); if (!a) return; const p = this.plan(); state.tune = p.final.tune; state.parts = p.final.parts; state.conditions = p.final.conditions; state.last = 'plan'; update('Plan applied. Every step is listed in “Your changes” and can be undone.'); }); this.refresh(b); },
   refresh(b) {
     const p = this.plan(), max = Math.max(.01, ...p.steps.map(s => s.total));
@@ -558,7 +558,7 @@ function renderBar() {
     <details class="sg-bar-more"${barOpen ? ' open' : ''}><summary>${mod ? 'Your changes' : 'Actions'}</summary><div>
       ${wc ? `<p class="sg-wc">${esc(wc[1])} <a href="#explore" data-sg-q="${wc[0]}">See why</a></p>` : ''}
       ${mod ? `<ul>${list.map((x, i) => `<li><span class="c-mod">${esc(x.text)}</span> <button type="button" class="sg-link" data-undo="${i}" aria-label="Undo ${esc(x.text)}">Undo</button></li>`).join('')}</ul><p><button type="button" class="sg-link" data-reset>Back to stock</button></p>` : '<p>Make a change in any answer; it shows here and goes with you into the Vehicle Lab.</p>'}
-      <p class="sg-acts"><a class="btn-small primary sg-a" href="${esc(labHref('build'))}">Continue in the Vehicle Lab</a><a class="btn-small sg-a" href="${esc(labHref('compare-strip'))}">Race it against stock</a>${id ? `<a class="btn-small sg-a" href="${esc(new URL('../replay/?car=' + encodeURIComponent(id) + '#brake', labRoot).href)}">Watch it brake and corner</a><a class="btn-small sg-a" href="${esc(new URL('../simulate/?car=' + encodeURIComponent(id), labRoot).href)}">Numbers and charts</a>` : ''}${mod ? '<button type="button" class="btn-small" data-save>Save to My Garage</button><button type="button" class="btn-small" data-share>Share</button>' : ''}</p>
+      <p class="sg-acts"><a class="btn-small primary sg-a" href="${esc(labHref('build'))}">Modify this car</a><a class="btn-small sg-a" href="${esc(labHref('compare-strip'))}">Race it against stock</a>${id ? `<a class="btn-small sg-a" href="${esc(new URL('../replay/?car=' + encodeURIComponent(id) + '#brake', labRoot).href)}">Watch it brake and corner</a><a class="btn-small sg-a" href="${esc(new URL('../simulate/?car=' + encodeURIComponent(id), labRoot).href)}">Numbers and charts</a>` : ''}${mod ? '<button type="button" class="btn-small" data-save>Save to My Garage</button><button type="button" class="btn-small" data-share>Share</button>' : ''}</p>
       <p class="sg-note">ESS model estimate, magazine timing (1-ft rollout). Not a measured result.</p>${roadTestHtml(c)}</div></details></div>`;
   const more = bar.querySelector('details'); more.ontoggle = () => { barOpen = more.open; };
   bar.querySelector('[data-reset]')?.addEventListener('click', () => { state.tune = {}; state.parts = []; state.conditions = null; state.last = null; rebuild(); update('Back to stock.'); });

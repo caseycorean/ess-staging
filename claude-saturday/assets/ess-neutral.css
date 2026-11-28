@@ -425,3 +425,9 @@ body[data-ess-tone=neutral][data-ess-tone]{
 [data-ess-tone=neutral] :is(.footer,.foot){border-top:1px solid var(--np-rule)}
 /* Replay stage palette (light overhead view); stage.mjs reads these. */
 [data-ess-tone=neutral] .rp{--replay-bg:#f7f6f3;--replay-road:#e4e0d8;--replay-edge:#a99c8c;--replay-text:#28343e;--replay-muted:#5d646a}
+/* homepage intentions: icon beside the title keeps six cards compact on a phone */
+.ess-home .ess-intent{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:.55rem;row-gap:.1rem;align-content:start;min-height:0}
+.ess-home .ess-intent .ess-icon{grid-row:1;grid-column:1;margin:0;width:1.45rem;height:1.45rem;align-self:center}
+.ess-home .ess-intent strong{grid-column:2;grid-row:1;align-self:center}
+.ess-home .ess-intent span{grid-column:1/-1}
+.ess-home .ess-intent::after{grid-column:1/-1;justify-self:end}

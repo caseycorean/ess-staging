@@ -24,7 +24,7 @@ function pageTitle(eyebrow, title, copy) {
 
 export function home(selection, saved) {
   return `<section class="shell workspace lab-entry">
-    ${pageTitle('Vehicle Lab', 'Build, compare, test.', 'Carry one car from a part change to a comparison or a calculator.')}
+    ${pageTitle('Build', 'Build, compare, test.', 'Carry one car from a part change to a comparison or a calculator.')}
     ${vehicleSelector(selection ? 'Active vehicle' : 'Starting vehicle', selection?.setup.id ?? 'custom',
       {key: 'start', name: selection ? setupName(selection.setup) : 'Choose a vehicle'})}
     <div class="actions"><a class="button primary" href="../replay/">Watch a graphical replay</a> <a class="button secondary" href="#performance">Test gearing and traction</a>

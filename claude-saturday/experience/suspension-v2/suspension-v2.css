@@ -197,3 +197,8 @@
   border-radius: 6px;
   font-size: .9rem;
 }
+/* Owner 28 Nov: rear controls match the front's plain controls (the mirror checkbox was rendering oversized). */
+.v2-side label.v2-check.v2-sym { display: grid; grid-template-columns: 1.3rem minmax(0, 1fr); column-gap: .55rem; align-items: start; justify-items: start; text-align: left; width: 100%; font-weight: 600; }
+.v2-sym small { font-weight: 400; }
+.v2-sym input[type=checkbox] { width: 1.3rem; height: 1.3rem; min-height: 0; margin: .15rem 0 0; flex: none; accent-color: var(--np-blue, #2c5a7e); }
+.v2-sym small { grid-column: 2; }
