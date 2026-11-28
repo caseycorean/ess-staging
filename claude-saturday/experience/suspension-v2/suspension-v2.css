@@ -150,6 +150,7 @@
 /* Buttons */
 .v2 .button { font: inherit; font-size: .92rem; border-radius: 8px; padding: 9px 14px; min-height: 44px; cursor: pointer; border: 1.5px solid var(--v2-act); background: var(--v2-act); color: #fff; }
 .v2 .button.secondary { background: #fff; color: var(--v2-act); }
+.v2 .button.plain { background: transparent; color: var(--v2-act); } /* Claude 28 Nov: Clear reference was accent text on an accent fill (invisible) */
 .v2 .button:hover { filter: brightness(1.08); }
 .v2 .button:focus-visible { outline: 3px solid var(--ess-focus-ring, #2f557f); outline-offset: 2px; }
 

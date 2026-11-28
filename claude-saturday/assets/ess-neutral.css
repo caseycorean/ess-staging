@@ -368,3 +368,5 @@ body[data-ess-tone=neutral][data-ess-tone]{
 @media(max-width:759px){
   .ess-global .ess-directory-open{padding-inline:.57rem}
 }
+/* Claude 28 Nov: a <button class="btn secondary"> (spec page "Use as working vehicle") fell back to the browser font and grey fill beside matching links. */
+button.btn{font:inherit;cursor:pointer}button.btn.secondary{background:transparent}
