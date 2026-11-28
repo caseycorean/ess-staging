@@ -431,3 +431,6 @@ body[data-ess-tone=neutral][data-ess-tone]{
 .ess-home .ess-intent strong{grid-column:2;grid-row:1;align-self:center}
 .ess-home .ess-intent span{grid-column:1/-1}
 .ess-home .ess-intent::after{grid-column:1/-1;justify-self:end}
+/* tap targets: spec-page "See it at work", Simulate test tabs and its top links */
+.sg-group-head .sg-seeit,.v2-sim-links a{display:inline-flex;align-items:center;min-height:44px}
+.sim-tabs a{min-height:44px;display:inline-flex;align-items:center}
