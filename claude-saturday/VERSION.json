@@ -1,9 +1,9 @@
 {
-  "website_commit": "33469a0fdee8d956033f88764470272cbfc5c27b",
+  "website_commit": "763a36e4c0f5a27d024e4fe1892a773f63da36b3",
   "branch": "claude/saturday-convergence",
   "local_changes": true,
-  "built": "2026-11-28 10:49 PST",
-  "source_note": "checkpoint 5 33469a0: tap targets",
+  "built": "2026-11-28 11:23 PST",
+  "source_note": "checkpoint 6 763a36e: touch-safe geometry, restore, icon menu",
   "pages": 152,
   "editorial_review": false,
   "notes": "Unlisted development site. noindex on every page, robots.txt disallows all, no sitemap, no analytics."

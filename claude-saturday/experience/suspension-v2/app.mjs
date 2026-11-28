@@ -199,10 +199,11 @@ function planarHtml(st, end, D) {
           <button type="button" role="tab" aria-selected="true" data-view="main">${end === 'front' ? 'Front view' : 'Rear view'}</button>
           <button type="button" role="tab" aria-selected="false" data-view="top">Top view</button></div>
         <figure class="v2-view on" data-view-panel="main"><div class="dm-stage v2-stage" data-stage="main">${planarPicture(st, end, D)}<div class="dm-layer" data-layer="main"></div></div>
-          <figcaption>${end === 'front' ? 'Left front corner seen from ahead of the car' : 'Left rear corner seen from behind the car'}. Drag a pivot or ball joint; drag the wheel center up or down for travel.</figcaption></figure>
+          <figcaption>${end === 'front' ? 'Left front corner seen from ahead of the car' : 'Left rear corner seen from behind the car'}. Tap a pivot or ball joint, then drag it; the wheel center moves the wheel through travel.</figcaption></figure>
         <figure class="v2-view" data-view-panel="top">${planarTopSvg({ kind: a.kind, end })}<figcaption>Orientation only. ESS models this suspension in ${end === 'front' ? 'front' : 'rear'} view; fore/aft mounting positions are not modelled.</figcaption></figure>
       </div>
       <div class="v2-side">
+        <button type="button" class="button secondary small v2-restore" data-reset><svg class="ess-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>Restore starting geometry</button>
         ${travelControl('travel', 'Wheel travel', D.travel, D.reach, TRAVEL, 'length', ['← Droop (rebound)', 'Bump (compression) →'])}
         <div class="v2-notes" data-v2-notes>${notesHtml(D.notes)}</div>
         <div class="v2-readout" data-v2-readout>${planarReadout(D)}</div>
@@ -214,7 +215,7 @@ function planarHtml(st, end, D) {
         <label class="v2-pick"><span>Point</span><select data-point>${movable[a.kind].map(k => `<option value="${k}" ${k === sel ? 'selected' : ''}>${esc(pointNames[k])}</option>`).join('')}</select></label>
         <div class="v2-pair">${field('pt-y', 'Outboard from centerline', inputValue('length', g[sel][0], { us: 2, metric: 0 }), 'data-pt="0"')}${field('pt-z', 'Height above road', inputValue('length', g[sel][1], { us: 2, metric: 0 }), 'data-pt="1"')}</div>
         <p class="v2-small">At ride height. Type in either system: “25.5”, “648 mm” or “25.5 in”. Keyboard on the drawing: Tab to a point, arrows move it (Shift ×10, Alt fine), Home puts it back.</p>
-        <div class="v2-actions"><button type="button" class="button secondary small" data-reset>Reset to the generic example</button>
+        <div class="v2-actions"><button type="button" class="button secondary small" data-reset>Restore starting geometry</button>
           <label class="v2-check"><input type="checkbox" data-overlay ${st.overlay ? 'checked' : ''}> Show reference outline</label></div>
       </section>
       <section class="v2-box"><h3>Raise or lower the car</h3>
@@ -315,7 +316,7 @@ function liveHtml(st, end, D) {
   const p = which === 'axle' ? l.axle : l.chassis;
   const views = ['top', 'side', 'rear'];
   const names = { top: 'Top view', side: 'Side view', rear: 'Rear view' };
-  const caps = { top: 'Seen from above, front to the right. Tap a link to select it; drag its ends.', side: 'Seen from the left side, front to the right. Drag the axle center for travel or a selected link end.', rear: 'Seen from behind. Drag the Panhard bar ends or the axle center.' };
+  const caps = { top: 'Seen from above, front to the right. Tap a link to select it; tap one of its ends, then drag.', side: 'Seen from the left side, front to the right. Drag the axle center for travel or a selected link end.', rear: 'Seen from behind. Drag the Panhard bar ends or the axle center.' };
   const reach = D.reach ?? { heave: { lo: -TRAVEL, hi: TRAVEL }, roll: { lo: -ROLL, hi: ROLL } };
   return `${provenanceHtml(st, end, D.edited)}
     <div data-v2-banner>${liveBanner(D)}</div>
@@ -326,6 +327,7 @@ function liveHtml(st, end, D) {
         ${views.map((v, i) => `<figure class="v2-view${i === 0 ? ' on' : ''}" data-view-panel="${v}"><div class="dm-stage v2-stage" data-stage="${v}">${livePicture(st, end, D, v, sel)}<div class="dm-layer" data-layer="${v}"></div></div><figcaption>${caps[v]}</figcaption></figure>`).join('')}
       </div>
       <div class="v2-side">
+        <button type="button" class="button secondary small v2-restore" data-reset><svg class="ess-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>Restore starting geometry</button>
         <label class="v2-check v2-sym"><input type="checkbox" data-sym ${e.sym ? 'checked' : ''}> Move left and right mounts together <small>(mirror image; untick to edit one side)</small></label>
         ${travelControl('travel', 'Axle travel', D.heave, reach.heave, TRAVEL, 'length', ['← Droop (rebound)', 'Bump (compression) →'])}
         ${travelControl('roll', 'Body roll relative to the axle', D.roll, reach.roll, ROLL, 'angle', ['← Left turn', 'Right turn →'])}
@@ -340,7 +342,7 @@ function liveHtml(st, end, D) {
           <label class="v2-pick"><span>End</span><select data-end-pick ${l.group === 'slider' ? 'disabled' : ''}><option value="chassis" ${which === 'chassis' ? 'selected' : ''}>Chassis mount</option><option value="axle" ${which === 'axle' ? 'selected' : ''}>${l.group === 'slider' ? 'Arm nose' : 'Axle mount'}</option></select></label></div>
         <div class="v2-triple">${field('lk-x', 'Forward of axle center', inputValue('length', p[0], { us: 2, metric: 0 }), 'data-lk="0"')}${field('lk-y', 'Right of centerline', inputValue('length', p[1], { us: 2, metric: 0 }), 'data-lk="1"')}${field('lk-z', 'Height above road', inputValue('length', p[2], { us: 2, metric: 0 }), 'data-lk="2"')}</div>
         <p class="v2-small">At ride height. Link lengths are set from these coordinates.</p>
-        <div class="v2-actions"><button type="button" class="button secondary small" data-reset>Reset to the generic example</button>
+        <div class="v2-actions"><button type="button" class="button secondary small" data-reset>Restore starting geometry</button>
           <label class="v2-check"><input type="checkbox" data-overlay ${st.overlay ? 'checked' : ''}> Show reference outline</label></div>
       </section>
       <section class="v2-box"><h3>Car used for anti-squat</h3><p class="v2-small">${esc(D.dims.source)}. Wheelbase and CG height are vehicle data; the link positions are not.</p></section>
@@ -439,7 +441,7 @@ export function pageHtml(st, fromPlan, active, fromBuild = '', unavailable = fal
       '<a href="../improve/#handling" data-site-link>Back to suspension and handling</a>';
   return `<section class="v2" data-v2>
     <header class="v2-head"><p class="v2-small">${returnLink}</p><h1>Suspension geometry</h1>
-      <p class="lede">Drag a pivot or move the wheel through travel to see how the geometry changes.</p></header>
+      <p class="lede">Move a pivot or the wheel through travel to see how the geometry changes. On a phone, tap a point first, then drag it.</p></header>
     <div class="v2-top">
       <div class="v2-vehicle-context">
         <button type="button" class="button secondary small" data-open-catalog aria-haspopup="dialog">${v ? 'Change vehicle · ' + esc(v.name) : 'Choose vehicle'}</button>
@@ -619,7 +621,7 @@ export function mount(root) {
     });
     const ov = panel.querySelector('[data-overlay]');
     ov?.addEventListener('change', () => { st.overlay = ov.checked; refresh(end, { charts: false }); });
-    panel.querySelector('[data-reset]')?.addEventListener('click', () => { st[end] = defaultEnd(e.arch); persist(); renderPanel('[data-reset]'); announce('Back to the generic example.'); });
+    panel.querySelectorAll('[data-reset]').forEach(b => b.addEventListener('click', () => { st[end] = defaultEnd(e.arch); persist(); renderPanel('.v2-restore'); announce('Starting geometry restored (the generic example for this suspension type).'); }));
     bindTravel(panel, end, 'travel', TRAVEL, 'length', v => { st[end].travel = v; });
     if (a.model === 'live') bindTravel(panel, end, 'roll', ROLL, 'angle', v => { st[end].roll = v; });
     if (a.model === 'planar') bindPlanar(panel, end, a); else bindLive(panel, end, a);

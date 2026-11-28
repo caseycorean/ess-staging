@@ -7,6 +7,9 @@
 //    touch-action: none, so touching anywhere else on the diagram still scrolls the page on a phone.
 //  - Keyboard: arrow keys move by the unit-appropriate step; Shift = ×10, Alt = fine (×0.1); Home resets this
 //    point; Escape during a drag cancels it. No hover-only behaviour.
+//  - Touch (owner iPhone walkthrough 28 Nov): a finger that lands on a handle while scrolling must not move the
+//    geometry. On touch, the first tap selects ("arms") a handle; only an armed handle drags. Unarmed handles let
+//    the page scroll (touch-action: pan-x pan-y). Mouse, pen and keyboard move immediately as before.
 //  - Handles never hold state: they call onMove(id, point) with model coordinates; the page updates its single
 //    model state and calls refresh(). Sliders and number fields use the same state, so all inputs agree.
 
@@ -20,6 +23,9 @@
  */
 export function attachHandles(layer, opts) {
   let active = null; // { id, start, pointerId, frame, pending }
+  let armed = null;   // touch: id of the handle the visitor tapped to select
+  let candidate = null; // touch on an unarmed handle: { id, pointerId, x, y }
+  const TAP_SLOP = 10;
   const byId = new Map();
 
   function place() {
@@ -42,6 +48,7 @@ export function attachHandles(layer, opts) {
       el.style.top = py + 'px';
       el.dataset.axes = h.axes ?? 'xy';
       el.classList.toggle('dm-selected', Boolean(h.selected));
+      el.classList.toggle('dm-armed', h.id === armed);
       el.setAttribute('aria-label', `${h.label}: ${h.describe ? h.describe(h.point) : ''}. Drag, or use arrow keys${h.axes === 'y' ? ' up and down' : h.axes === 'x' ? ' left and right' : ''}; Home resets.`);
       el.title = h.label;
     }
@@ -66,6 +73,10 @@ export function attachHandles(layer, opts) {
     if (!el || (event.pointerType === 'mouse' && event.button !== 0)) return;
     const h = handleOf(el.dataset.dm);
     if (!h) return;
+    if (event.pointerType === 'touch' && armed !== h.id) {   // first touch only selects; scrolling stays possible
+      candidate = { id: h.id, pointerId: event.pointerId, x: event.clientX, y: event.clientY };
+      return;
+    }
     event.preventDefault();
     el.setPointerCapture?.(event.pointerId);
     el.focus({ preventScroll: true });
@@ -73,6 +84,7 @@ export function attachHandles(layer, opts) {
     el.classList.add('dm-dragging');
   }
   function move(event) {
+    if (candidate && event.pointerId === candidate.pointerId && Math.hypot(event.clientX - candidate.x, event.clientY - candidate.y) > TAP_SLOP) candidate = null;
     if (!active || event.pointerId !== active.pointerId) return;
     event.preventDefault();
     const h = handleOf(active.id);
@@ -81,7 +93,18 @@ export function attachHandles(layer, opts) {
     if (active.frame) return;
     active.frame = requestAnimationFrame(() => { if (!active) return; active.frame = 0; emit(active.id, active.pending, 'move'); });
   }
+  function tapEnd(event, cancel) {
+    if (!candidate || !event || event.pointerId !== candidate.pointerId) return false;
+    const c = candidate; candidate = null;
+    if (cancel || Math.hypot(event.clientX - c.x, event.clientY - c.y) > TAP_SLOP) return true;
+    armed = c.id; place();
+    const h = handleOf(c.id);
+    if (h && opts.announce) opts.announce(`${h.label} selected. Drag it to move.`);
+    opts.onArm?.(c.id);
+    return true;
+  }
   function up(event, cancel = false) {
+    if (tapEnd(event, cancel)) return;
     if (!active || (event && event.pointerId !== active.pointerId)) return;
     const { id, start, pending, frame } = active;
     if (frame) cancelAnimationFrame(frame);
@@ -122,5 +145,7 @@ export function attachHandles(layer, opts) {
     refresh: place,
     destroy() { layer.replaceChildren(); byId.clear(); },
     get dragging() { return Boolean(active); },
+    get armed() { return armed; },
+    disarm() { armed = null; place(); },
   };
 }

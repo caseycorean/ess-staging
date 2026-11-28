@@ -141,7 +141,7 @@
 .v2 .dm-stage > svg { display: block; width: 100%; height: auto; }
 .v2 .dm-layer { position: absolute; inset: 0; pointer-events: none; }
 .v2 .dm-handle { position: absolute; width: 44px; height: 44px; margin: -22px 0 0 -22px; padding: 0; border: 0; background: transparent;
-  pointer-events: auto; touch-action: none; cursor: grab; border-radius: 50%; -webkit-tap-highlight-color: transparent; }
+  pointer-events: auto; touch-action: pan-x pan-y; cursor: grab; border-radius: 50%; -webkit-tap-highlight-color: transparent; }
 .v2 .dm-handle > span { position: absolute; inset: 13px; border-radius: 50%; border: 2px solid var(--v2-act); background: color-mix(in srgb, var(--v2-act) 22%, transparent); }
 .v2 .dm-handle[data-axes="y"] { cursor: ns-resize; }
 .v2 .dm-handle[data-axes="y"] > span { inset: 15px 9px; border-radius: 9px; border-style: dashed; }
@@ -202,3 +202,19 @@
 .v2-sym small { font-weight: 400; }
 .v2-sym input[type=checkbox] { width: 1.3rem; height: 1.3rem; min-height: 0; margin: .15rem 0 0; flex: none; accent-color: var(--np-blue, #2c5a7e); }
 .v2-sym small { grid-column: 2; }
+
+/* touch: tap a point to select it, then drag (owner iPhone walkthrough 28 Nov) */
+.v2 .dm-handle.dm-armed, .v2 .dm-handle.dm-dragging { touch-action: none; }
+.v2 .dm-handle.dm-armed > span { inset: 9px; background: color-mix(in srgb, var(--v2-act) 70%, transparent); box-shadow: 0 0 0 3px #fff, 0 0 0 5px var(--v2-act); }
+/* Owner iPhone walkthrough 28 Nov: every suspension type visible at once (no hidden sideways scroll, no swipe
+   that lands on a card), views named, and a restore control beside the diagram. */
+.v2-gallery { grid-auto-flow: row; grid-auto-columns: auto; grid-template-columns: repeat(auto-fill, minmax(min(100%, 9.5rem), 1fr)); overflow-x: visible; scroll-snap-type: none; }
+.v2-gallery .v2-card { min-width: 0; }
+.v2-viewtabs { align-items: center; overflow-x: visible; flex-wrap: wrap; }
+.v2-viewtabs::before { content: "View"; font-size: .8rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--ess-subtle, #545c63); margin-inline-end: .5rem; }
+.v2-viewtabs [role=tab] { min-height: 44px; }
+.v2-restore { display: inline-flex; align-items: center; gap: .4rem; justify-self: start; min-height: 44px; }
+.v2-gallery .v2-card { padding: .35rem; gap: .2rem; }
+.v2-gallery .v2-thumb { max-height: 5.2rem; overflow: hidden; display: grid; place-items: center; }
+.v2-gallery .v2-thumb svg { max-height: 5.2rem; width: auto; max-width: 100%; }
+.v2-gallery .v2-card-name { font-size: .88rem; line-height: 1.2; }

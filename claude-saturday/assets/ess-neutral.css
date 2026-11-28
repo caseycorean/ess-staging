@@ -434,3 +434,14 @@ body[data-ess-tone=neutral][data-ess-tone]{
 /* tap targets: spec-page "See it at work", Simulate test tabs and its top links */
 .sg-group-head .sg-seeit,.v2-sim-links a{display:inline-flex;align-items:center;min-height:44px}
 .sim-tabs a{min-height:44px;display:inline-flex;align-items:center}
+/* Header: icon-only menu button (accessible name "Menu"), 44 px; Menu rows carry their category icon */
+.ess-global .ess-directory-open{width:48px;height:48px;min-width:48px;padding:0;border:1px solid var(--np-rule);border-radius:10px;color:var(--np-ink);background:#fff}
+.ess-global .ess-directory-open .ess-menu-glyph{width:26px;height:26px}
+.ess-global .ess-directory-open:focus-visible{outline:3px solid var(--np-blue);outline-offset:2px}
+.ess-global .ess-directory-open:focus:not(:focus-visible){outline:none}
+.ess-directory-label{display:inline-flex;align-items:center;gap:.6rem}
+.ess-directory-label .ess-icon{width:1.25rem;height:1.25rem;color:var(--np-blue)}
+.ess-directory-close .ess-icon{width:1.4rem;height:1.4rem}
+.ess-directory-close:focus:not(:focus-visible){outline:none}
+/* Simulate: all six test tabs visible (wrap instead of hidden sideways scroll) */
+.sim-tabs{flex-wrap:wrap;overflow-x:visible}

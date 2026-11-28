@@ -184,3 +184,6 @@
 .rp-exps button[aria-selected=true],.rp-chips button[aria-pressed=true],.rp-modes button[aria-pressed=true]{background:var(--np-blue,#2c5a7e);border-color:var(--np-blue,#2c5a7e)}
 /* tap targets: every replay control at least 44 px */
 .rp .rp-chips button,.rp .rp-modes button,.rp .rp-rate button,.rp .rp-exps button{min-height:44px}
+/* all six tests visible (no hidden sideways scroll) */
+.rp .rp-exps{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,6.5rem),1fr));overflow-x:visible;margin:0;padding:2px 0 8px}
+.rp .rp-exps button{min-width:0}
