@@ -3,7 +3,7 @@
 // measured pickup points for any car, so no vehicle name is ever attached to this geometry.
 import { corner, STATUS as PS } from '../../engine/linkage.mjs';
 import { axleSolver } from '../../engine/axle-links.mjs';
-import { vehicleArchitectures } from './vehicle-architectures.mjs';
+import { vehicleArchitectures, vehicleAliases } from './vehicle-architectures.mjs';
 
 export const STATUS = PS;
 
@@ -77,7 +77,7 @@ export function cleanState(raw) {
   const s = defaults();
   if (!raw || typeof raw !== 'object') return s;
   if (raw.tab === 'rear') s.tab = 'rear';
-  if (typeof raw.vehicle === 'string' && vehicleById(raw.vehicle)) s.vehicle = raw.vehicle;
+  if (typeof raw.vehicle === 'string' && vehicleById(raw.vehicle)) s.vehicle = vehicleById(raw.vehicle)[0];
   if (raw.overlay === false) s.overlay = false;
   for (const end of ['front', 'rear']) {
     const r = raw[end]; if (!r || !architectures[end][r.arch]) continue;
@@ -129,11 +129,11 @@ export function liveSolver(endState, end = 'rear') {
 }
 
 // ---- vehicles: architecture only ----
-export const vehicleById = id => vehicleArchitectures.find(v => v[0] === id) ?? null;
+export const vehicleById = id => vehicleArchitectures.find(v => v[0] === (vehicleAliases[id] ?? id)) ?? null;
 export function vehicleChoice(id) {
   const v = vehicleById(id); if (!v) return null;
-  const [, name, f, r, wb, cg] = v;
-  return { id, name, front: architectures.front[f] ? f : null, rear: architectures.rear[r] ? r : null,
+  const [rowId, name, f, r, wb, cg] = v;
+  return { id: rowId, name, front: architectures.front[f] ? f : null, rear: architectures.rear[r] ? r : null,
     frontCode: f, rearCode: r, wheelbase: wb, cg };
 }
 export const vehicleList = () => vehicleArchitectures.map(v => ({ id: v[0], name: v[1] })).sort((a, b) => a.name.localeCompare(b.name));

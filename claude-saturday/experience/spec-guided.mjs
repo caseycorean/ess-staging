@@ -309,8 +309,11 @@ E.tires = {
   title: () => 'What would stickier tires do?',
   runs() { const def = matchedDefault(); return TIRE_ORDER.map(k => { const v = resolve(setupWith({ conditions: { tire: k } }), true); const m = run(v); const g = byGear(v, { tire: k })[0]; return { id: k, et: m?.magazine.et, g: g?.utilization, st: g?.status, isDefault: k === def }; }); },
   best() { const rs = this.runs().filter(x => Number.isFinite(x.et)); if (!rs.length) return null; const min = Math.min(...rs.map(x => x.et)); return rs.find(x => x.et - min < .01); },
-  fig() { const l = this.runs(), b = l.find(x => x.isDefault) ?? l[0], best = this.best(); return best && b ? { big: sign(best.et - b.et, 2), unit: 's', small: 'quarter mile with the best street tire (model)' } : null; },
-  teaser() { const b = this.best(); return b ? `Better tires help until about ${tireClasses[b.id].label.toLowerCase()}; past that, the engine is the limit.` : 'Every tire class through the same model.'; },
+  gain() { const l = this.runs(), b = l.find(x => x.isDefault) ?? l[0], best = this.best(); return best && b && Number.isFinite(b.et) ? best.et - b.et : null; },
+  // A change of less than 0.005 s would print as a bare "0.00 s" next to "quarter mile", which reads as a
+  // quarter-mile time; say "no gain" instead and keep the sign on real changes.
+  fig() { const g = this.gain(); return g === null ? null : Math.abs(g) < .005 ? { big: 'No', unit: 'gain', small: 'in the quarter mile from a stickier street tire (model)' } : { big: sign(g, 2), unit: 's', small: 'quarter mile with the best street tire (model)' }; },
+  teaser() { const b = this.best(), g = this.gain(); return b ? (g !== null && Math.abs(g) < .005 ? 'The stock tire already holds what the engine sends; in a straight line, stickier tires buy nothing.' : `Better tires help until about ${tireClasses[b.id].label.toLowerCase()}; past that, the engine is the limit.`) : 'Every tire class through the same model.'; },
   html() {
     return `<p class="sg-lede">Same car, same engine, a different tire. Grip limits the start; once the tires can hold everything the engine sends, stickier tires stop paying off in a straight line.</p>
       <div data-list></div>

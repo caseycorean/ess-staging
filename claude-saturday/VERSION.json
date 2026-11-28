@@ -1,9 +1,9 @@
 {
-  "website_commit": "5b476ae72d84f2533d74d2d9e5bda5d762043b15",
-  "branch": "claude/miata-record-unification",
+  "website_commit": "f032c24833ee2ffd45974e8e3376432bd3dc830a",
+  "branch": "claude/visitor-value-review",
   "local_changes": false,
-  "built": "2026-11-28 08:08 PST",
-  "source_note": "",
+  "built": "2026-11-28 10:20 PST",
+  "source_note": "f032c24 = 5b476ae + 2 commits (spec tire tile 'No gain'; suspension geometry follows working vehicle). Only the 3 changed modules were replaced; page banners still name 5b476ae.",
   "pages": 145,
   "editorial_review": true,
   "notes": "Unlisted development site. noindex on every page, robots.txt disallows all, no sitemap, no analytics."
