@@ -157,5 +157,6 @@
 }
 /* Buttons in Replay use the site typeface and a flat border like the same buttons in Build (Claude, 28 Nov: they fell back to the browser default font and an outset border because Replay does not load lab.css). */
 .rp button.button,.rp .rp-play{font-family:inherit}
-.rp button.button{border-style:solid;border-width:1px;min-height:40px;padding:.45rem .85rem;border-radius:99px;font-weight:700;cursor:pointer}
+.rp button.button{border-style:solid;border-width:1px;border-radius:99px;font-weight:700;cursor:pointer}
+@media (max-width:560px){.rp-head-actions .button.small{font-size:.8rem;padding-inline:.6rem}}
 .rp button.button.secondary{border-color:var(--rp-line,#9a9287)}
