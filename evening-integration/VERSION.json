@@ -1,9 +1,9 @@
 {
-  "website_commit": "0146b16d5f47ac31a04a03a33bc30c12ff568f9c",
+  "website_commit": "0e2b76f9d8cf2ae7470a0bde808677b8da6ffd17",
   "branch": "integration/ess-evening-2026-11-28",
   "local_changes": false,
-  "built": "2026-11-29 07:32 PST",
-  "source_note": "Sunday editorial refinement, 50/50 Replay continuity and article/vehicle source tabs",
+  "built": "2026-11-29 07:53 PST",
+  "source_note": "Traction, slip and axle diagrams with spring formula and suspension illustration corrections",
   "pages": 153,
   "editorial_review": false,
   "notes": "Unlisted development site. noindex on every page, robots.txt disallows all, no sitemap, no analytics."

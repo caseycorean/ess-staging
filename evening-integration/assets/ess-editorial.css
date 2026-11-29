@@ -134,9 +134,6 @@ body.ess-theme.weight-tool { --card: var(--ess-panel); --border: var(--ess-line)
 .spring-demo-controls label { margin: 0 .4rem 0 0; font-weight: 600; }
 .spring-demo-controls output { color: var(--np-copy,#42464c); font-variant-numeric: tabular-nums; }
 .spring-demo-controls input[type="range"] { display: block; width: 100%; min-height: 32px; margin: 0; accent-color: var(--np-blue,#24526f); }
-.spring-formula dl { margin: .55rem 0 0; }
-.spring-formula dt { font-weight: 600; }
-.spring-formula dd { margin: 0 0 .35rem; }
 @media (min-width: 650px) {
   .spring-demo-controls:not([hidden]) { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
 }
@@ -157,3 +154,95 @@ body.ess-theme.weight-tool { --card: var(--ess-panel); --border: var(--ess-line)
 .article-directory ul { list-style: none; padding: 0; margin: 0 0 .5rem; }
 .article-directory li { padding: .4rem 0; }
 .article-directory li p { margin: .08rem 0 0; color: var(--np-copy,#42464c); font-size: .91rem; }
+
+
+/* Formula cards use their own full-width layout. Article callouts reserve a grid slot for an icon. */
+.engineering-formula {
+  margin: 1.15rem 0 1.5rem;
+  padding: .9rem clamp(.85rem, 3vw, 1.3rem);
+  background: #f8f6ef;
+  color: var(--np-ink,#20242a);
+  border: 1px solid var(--np-rule,#d5cebe);
+  border-inline-start: 4px solid #936f3d;
+  border-radius: 8px;
+}
+.engineering-formula > p { margin: .65rem 0 0; }
+.engineering-formula > .engineering-equation {
+  margin-block-start: 0;
+  font-size: clamp(1.18rem, 4.8vw, 1.62rem);
+  font-weight: 650;
+  line-height: 1.35;
+  overflow-wrap: normal;
+}
+.engineering-formula dl { margin: .65rem 0 0; font-size: .96rem; }
+.engineering-formula dl > div {
+  display: grid;
+  grid-template-columns: 3.05rem minmax(0,1fr);
+  gap: .45rem;
+  padding-block: .2rem;
+}
+.engineering-formula dt { font-weight: 650; }
+.engineering-formula dd { margin: 0; }
+.article .engineering-assumptions { font-size: .91rem; color: var(--np-copy,#42464c); }
+
+.article .engineering-demo { margin-block: 1rem 1.3rem; padding: .8rem clamp(.8rem, 3vw, 1.25rem); }
+.engineering-demo figcaption { margin: 0 0 .45rem; font-size: 1.08rem; }
+.engineering-plot { min-width: 0; }
+.engineering-plot svg { display: block; width: 100%; height: auto; margin-inline: auto; max-width: 310px; }
+.engineering-demo .engineering-caption { margin: .15rem 0 .55rem; font-size: .86rem; line-height: 1.35; }
+.engineering-plot .engineering-caption { text-align: center; }
+.engineering-label { font-size: 14px; font-weight: 600; fill: var(--np-ink,#20242a); }
+.engineering-axis { fill: none; stroke: #606b74; stroke-width: 1.35; }
+.engineering-envelope { fill: #e1ebf2; stroke: #24526f; stroke-width: 1.75; }
+.engineering-curve, .engineering-vector { fill: none; stroke: #24526f; stroke-width: 3; }
+.engineering-projection { fill: none; stroke: #83521f; stroke-width: 1.7; stroke-dasharray: 5 3; }
+.engineering-point { fill: #83521f; stroke: white; stroke-width: 1.5; }
+.engineering-outline { fill: #f8f6ef; stroke: #24526f; stroke-width: 2.5; }
+.engineering-peak { fill: none; stroke: #83521f; stroke-width: 1.8; stroke-dasharray: 5 3; }
+.engineering-pair {
+  display: grid;
+  grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+  align-items: start;
+  gap: .55rem;
+  max-width: 520px;
+  margin-inline: auto;
+}
+.engineering-pair .engineering-plot + .engineering-plot svg { max-width: 174px; }
+.engineering-results {
+  display: grid;
+  gap: .22rem;
+  margin: .45rem 0 .65rem;
+  padding: .45rem 0;
+  border-block: 1px solid var(--np-rule,#d5cebe);
+}
+.engineering-results > div { display: flex; flex-wrap: wrap; align-items: baseline; gap: .1rem .4rem; justify-content: space-between; }
+.engineering-results dt { font-size: .91rem; }
+.engineering-results dd { margin: 0; font-weight: 700; font-variant-numeric: tabular-nums; }
+.engineering-controls label { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .15rem .5rem; font-weight: 650; }
+.engineering-controls input[type="range"] {
+  display: block;
+  width: 100%;
+  min-height: 34px;
+  margin: 0;
+  accent-color: #24526f;
+}
+.engineering-controls .engineering-direction { align-items: center; margin-top: .25rem; }
+.engineering-controls select { width: auto; min-height: 38px; margin: 0; }
+.engineering-scale {
+  display: flex;
+  justify-content: space-between;
+  gap: .45rem;
+  margin-block: .28rem .45rem;
+  font-size: .82rem;
+  color: var(--np-copy,#42464c);
+}
+@media (min-width: 38rem) {
+  .engineering-layout {
+    display: grid;
+    grid-template-columns: minmax(0,1fr) minmax(0,1fr);
+    align-items: center;
+    gap: 1.05rem;
+  }
+  .engineering-results-wide { grid-template-columns: repeat(3,minmax(0,1fr)); gap: .65rem; }
+  .engineering-results-wide > div { display: block; }
+}

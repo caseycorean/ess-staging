@@ -9,7 +9,7 @@ if (controls) {
     const ratio = Number(mount.value) / 100;
     const stiffness = Number(spring.value);
     const result = ride({ spring: stiffness, motion: ratio });
-    demo.querySelector('[data-spring-mount]').setAttribute('transform', `translate(${26 + 238 * ratio} 0)`);
+    demo.querySelector('[data-spring-mount]').setAttribute('transform', `translate(${35 + 225 * ratio} 0)`);
     demo.querySelector('[data-example-travel]').textContent = ratio.toFixed(2) + ' in';
     demo.querySelector('[data-example-rate]').textContent = Math.round(result.wheel) + ' lb/in';
     mount.setAttribute('aria-valuetext', mount.value + '% along the arm');

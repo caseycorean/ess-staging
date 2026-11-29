@@ -32,7 +32,7 @@
 <link rel="stylesheet" href="../../assets/candidate-a/ess-a-theme.css">
 <link rel="stylesheet" href="../../assets/ess-neutral.css"><meta name="robots" content="noindex,nofollow">
 </head>
-<body class="ess-theme" data-ess-brand="speed" data-ess-skin="candidate-a" data-ess-tone="neutral"><div class="ess-staging-banner" role="note" style="position:relative;z-index:9999;background:#8a1c1c;color:#fff;font:600 13px/1.35 -apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Arial,sans-serif;padding:6px 12px;text-align:center">Sunday editorial preview · 0146b16 · Not the live site, results still being checked · <a href="https://endicottspeedshop.com/" style="color:#fff;text-decoration:underline">endicottspeedshop.com</a></div>
+<body class="ess-theme" data-ess-brand="speed" data-ess-skin="candidate-a" data-ess-tone="neutral"><div class="ess-staging-banner" role="note" style="position:relative;z-index:9999;background:#8a1c1c;color:#fff;font:600 13px/1.35 -apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Arial,sans-serif;padding:6px 12px;text-align:center">Sunday engineering editorial preview · 0e2b76f · Not the live site, results still being checked · <a href="https://endicottspeedshop.com/" style="color:#fff;text-decoration:underline">endicottspeedshop.com</a></div>
 <a class="vr-skip" href="#main">Skip to content</a>
 <!-- ess-shell:start -->
 <header class="site-header ess-global" data-ess-current="Learn">
@@ -73,16 +73,22 @@
 
 <figure class="article-evidence spring-demo">
   <figcaption><strong>One spring, different mounting points</strong></figcaption>
-  <svg viewBox="0 0 300 100" role="img" aria-labelledby="spring-diagram-title">
-    <title id="spring-diagram-title">Side-to-side view of a suspension arm with its pivot at left, a coil spring along the arm, and the wheel at right</title>
-    <path d="M26 72H264" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>
-    <circle cx="26" cy="72" r="7" fill="var(--np-blue,#24526f)"/>
-    <rect x="254" y="29" width="20" height="50" rx="8" fill="currentColor"/>
-    <g data-spring-mount transform="translate(157 0)" fill="none" stroke="var(--np-blue,#24526f)" stroke-width="3" stroke-linejoin="round">
-      <path d="M-16 14H16M0 14V22l-8 5 16 6-16 6 16 6-16 6 16 6-8 5v10"/>
-      <circle cy="72" r="4" fill="var(--np-blue,#24526f)"/>
+  <svg viewBox="0 0 300 145" role="img" aria-labelledby="spring-diagram-title">
+    <title id="spring-diagram-title">Simplified front view of a suspension arm, from its elevated chassis pivot to a tire touching the ground</title>
+    <path d="M12 124H288" fill="none" stroke="var(--np-copy,#42464c)" stroke-width="2"/>
+    <path d="M37 18H269" fill="none" stroke="var(--np-copy,#42464c)" stroke-width="4"/>
+    <text x="37" y="13" fill="currentColor" font-size="12">Chassis mount</text>
+    <path d="M35 36V82" fill="none" stroke="var(--np-copy,#42464c)" stroke-width="5"/>
+    <rect x="247" y="50" width="33" height="74" rx="10" fill="currentColor"/>
+    <path d="M275 59V114" fill="none" stroke="#88929a" stroke-width="2"/>
+    <path d="M35 82H260" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round"/>
+    <circle cx="35" cy="82" r="7" fill="var(--np-blue,#24526f)" stroke="#fff" stroke-width="2"/>
+    <circle cx="260" cy="82" r="5" fill="#fff" stroke="currentColor" stroke-width="2"/>
+    <g data-spring-mount transform="translate(158.75 0)" fill="none" stroke="var(--np-blue,#24526f)" stroke-width="3" stroke-linejoin="round">
+      <path d="M-10 19H10M0 19V29l-8 5 16 6-16 6 16 6-16 6 16 6-8 5v13"/>
+      <circle cy="82" r="4" fill="var(--np-blue,#24526f)"/>
     </g>
-    <g fill="currentColor" font-size="13" text-anchor="middle"><text x="26" y="94">Pivot</text><text x="264" y="94">Wheel</text></g>
+    <g fill="currentColor" font-size="12" text-anchor="middle"><text x="35" y="103">Pivot</text><text x="150" y="103">Control arm</text><text x="263" y="140">Tire</text></g>
   </svg>
   <p class="spring-demo-result" aria-live="polite"><strong data-example-rate>151 lb/in</strong> at the wheel <span>· <strong data-example-travel>0.55 in</strong> spring travel per inch of wheel travel</span></p>
   <div class="spring-demo-controls" data-wheel-example hidden>
@@ -95,15 +101,16 @@
 
 <h2>Why the same spring feels different</h2>
 <p>The wheel is at the far end of the arm. A spring mounted closer to the pivot compresses less when the wheel rises, so it builds less force. The arm also gives the wheel more leverage against that force. Motion ratio accounts for each effect, which is why it appears twice in the wheel-rate calculation.</p>
-<div class="callout spring-formula">
-  <strong>Wheel rate ≈ spring rate × motion ratio<sup>2</sup></strong>
+<section class="engineering-formula" aria-label="Wheel rate formula">
+  <p class="engineering-equation"><var>k<sub>w</sub></var> ≈ <var>k<sub>s</sub></var> × <var>MR</var><sup>2</sup></p>
   <dl>
-    <dt>Wheel rate</dt><dd>Extra force felt at the wheel per inch of vertical travel (lb/in).</dd>
-    <dt>Spring rate</dt><dd>Extra spring force per inch of spring compression (lb/in).</dd>
-    <dt>Motion ratio</dt><dd>Spring compression ÷ vertical wheel travel, measured with the same units.</dd>
+    <div><dt><var>k<sub>w</sub></var></dt><dd>Wheel rate (lb/in of vertical wheel travel).</dd></div>
+    <div><dt><var>k<sub>s</sub></var></dt><dd>Spring rate (lb/in of spring compression).</dd></div>
+    <div><dt><var>MR</var></dt><dd>Spring travel ÷ vertical wheel travel, in the same units.</dd></div>
   </dl>
-</div>
-<p>At 55% along the arm, an inch of wheel travel compresses the spring about 0.55 inch in this example. A 500 lb/in spring gives <strong>500 × 0.55<sup>2</sup> ≈ 151 lb/in</strong> at the wheel. Move the spring to 70% and the rate rises to <strong>245 lb/in</strong>.</p>
+  <p>At a 0.55 motion ratio, a 500 lb/in spring gives 500 × 0.55<sup>2</sup> ≈ <strong>151 lb/in</strong> at the wheel. At 0.70, it gives <strong>245 lb/in</strong>.</p>
+  <p class="engineering-assumptions">Estimate for small movements near ride height, with a nearly constant motion ratio.</p>
+</section>
 <h2>Try it with your setup</h2>
 <p>The calculator adds tire stiffness to estimate how soft the tire and spring feel together. It also uses the weight supported by the springs to estimate how quickly the car bounces after a bump.</p>
 <p><a class="btn primary" href="../../tools/spring-rate/">Open the Spring Rate Calculator</a></p>
@@ -112,6 +119,24 @@
   <p>The diagram uses a straight arm and a vertical spring near ride height. On a real car, measure spring compression along its own axis over a small amount of vertical wheel travel. Use that installed ratio with the calculator angle set to zero. If using separate arm geometry and spring angle, enter both once. Check whether your worksheet lists spring travel over wheel travel or its reciprocal. Changing leverage through travel, preload and bump stops can change the result.</p>
   <p>To reproduce the comparison, enter 3,300 lb total, 54% front, 95 lb front unsprung per corner, 1,400 lb/in tire rate and a 500 lb/in front spring. With front angle zero, compare 0.55 and 0.70. The combined ride rates are about 137 and 209 lb/in and frequencies are about 1.30 and 1.60 Hz. A roughly 309 lb/in spring at 0.70 would return the wheel rate to about 151 lb/in. Verify travel, fit and load before selecting hardware.</p>
   <p><a href="https://eibach.com/storage/catalogs/suspension-worksheet.pdf" rel="noopener" target="_blank">Eibach suspension worksheet</a></p>
+</details>
+<details id="roll-and-load">
+  <summary>Does a stiffer spring reduce load transfer?</summary>
+  <p>Stiffer springs or anti-roll bars can reduce <strong>body roll</strong>, the angle the body leans. Changing front versus rear roll stiffness also changes how much of the load shift each axle takes. In a settled turn at the same lateral acceleration, the whole car still shifts roughly the same load from its inside tires to its outside tires if mass, CG height and track widths stay the same.</p>
+  <section class="engineering-formula" aria-label="Steady-state lateral load transfer formula">
+    <p class="engineering-equation"><var>ΔF<sub>z</sub></var> ≈ <var>m</var> × <var>a<sub>y</sub></var> × <var>h<sub>CG</sub></var> ÷ <var>t</var></p>
+    <dl>
+      <div><dt><var>ΔF<sub>z</sub></var></dt><dd>Total load gained by the outside tires and lost by the inside tires (N).</dd></div>
+      <div><dt><var>m</var></dt><dd>Vehicle mass (kg).</dd></div>
+      <div><dt><var>a<sub>y</sub></var></dt><dd>Lateral acceleration (m/s², use its magnitude).</dd></div>
+      <div><dt><var>h<sub>CG</sub></var></dt><dd>Center-of-gravity height above the road (m).</dd></div>
+      <div><dt><var>t</var></dt><dd>Track width, the distance between the left and right tire centerlines (m).</dd></div>
+    </dl>
+    <p>A 1,500 kg car cornering at 7.85 m/s² with a 0.50 m CG height and a 1.60 m track shifts about 3,680 N outside. At the same cornering acceleration, a lower CG or wider track reduces that shift.</p>
+    <p class="engineering-assumptions">Settled corner on level ground, equal front and rear tracks, and a fixed CG position. This calculation treats the vehicle as a whole.</p>
+  </section>
+  <p>During turn-in, dampers and suspension geometry affect how quickly loads change and how they split between the axles. Unequal tracks and CG movement also qualify the simple model. Under braking or acceleration, anti-dive and anti-squat change the forces through the suspension and how much the body pitches. The longitudinal load shift still follows the whole-car balance of forces and moments.</p>
+  <p><a href="../traction-circle/#load-sensitivity">See what unequal tire loads do to available grip</a>.</p>
 </details>
 <p><a href="../../suspension-v2/">See how geometry changes through travel</a> · <a href="../../plan/">Plan a suspension comparison</a></p>
 </main>

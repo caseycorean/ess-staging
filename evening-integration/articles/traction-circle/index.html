@@ -4,14 +4,14 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Understanding the Traction Circle | Endicott Speed Shop</title>
-<meta name="description" content="Why braking into a corner costs grip, and how tires set the limit on everything the car can do.">
+<meta name="description" content="See how a tire shares grip between braking, turning and acceleration, and what happens when it slips too far.">
 
 
 <link rel="canonical" href="https://endicottspeedshop.com/articles/traction-circle/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Endicott Speed Shop">
 <meta property="og:title" content="Understanding the Traction Circle | Endicott Speed Shop">
-<meta property="og:description" content="Why braking into a corner costs grip, and how tires set the limit on everything the car can do.">
+<meta property="og:description" content="See how a tire shares grip between braking, turning and acceleration, and what happens when it slips too far.">
 <meta property="og:url" content="https://endicottspeedshop.com/articles/traction-circle/">
 <meta property="og:image" content="https://endicottspeedshop.com/logo-round.png">
 <meta property="og:image:width" content="1536">
@@ -32,7 +32,7 @@
 <link rel="stylesheet" href="../../assets/candidate-a/ess-a-theme.css">
 <link rel="stylesheet" href="../../assets/ess-neutral.css"><meta name="robots" content="noindex,nofollow">
 </head>
-<body class="ess-theme" data-ess-brand="speed" data-ess-skin="candidate-a" data-ess-tone="neutral"><div class="ess-staging-banner" role="note" style="position:relative;z-index:9999;background:#8a1c1c;color:#fff;font:600 13px/1.35 -apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Arial,sans-serif;padding:6px 12px;text-align:center">Sunday editorial preview · 0146b16 · Not the live site, results still being checked · <a href="https://endicottspeedshop.com/" style="color:#fff;text-decoration:underline">endicottspeedshop.com</a></div>
+<body class="ess-theme" data-ess-brand="speed" data-ess-skin="candidate-a" data-ess-tone="neutral"><div class="ess-staging-banner" role="note" style="position:relative;z-index:9999;background:#8a1c1c;color:#fff;font:600 13px/1.35 -apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Arial,sans-serif;padding:6px 12px;text-align:center">Sunday engineering editorial preview · 0e2b76f · Not the live site, results still being checked · <a href="https://endicottspeedshop.com/" style="color:#fff;text-decoration:underline">endicottspeedshop.com</a></div>
 <a class="vr-skip" href="#main">Skip to content</a>
 <!-- ess-shell:start -->
 <header class="site-header ess-global" data-ess-current="Learn">
@@ -69,52 +69,179 @@
       </nav>
     </dialog>
 <!-- ess-shell:end -->
-<main id="main" class="page narrow article ig-article" data-ess-layout="article-rail"><div class="kicker">Engineering foundations</div><h1>Understanding the Traction Circle</h1>
-<div class="ess-config" data-ess-vehicle="article" data-lab-root="../../experience/"></div><div class="meta">Endicott Speed Shop · Engineering foundations</div><p class="lede">Why does a car lose grip when you brake into a corner? Why can a heavy modern SUV on good tires out-corner a much lighter 1970s sports car? One idea goes a long way toward explaining both.</p>
-<nav class="ig-jump" aria-label="Try it"><a href="#try-it">Try the load experiment ↓</a><a class="go" href="../../experience/#performance">Where does your car run out of grip? →</a></nav>
-<p>Every tire has a grip limit: the largest force it can develop against the road before it starts to slide. That limit applies in every direction at once — forward under power, backward under braking and sideways in a corner. The traction circle is a simple picture of that limit and of what happens when you ask for more than the tire has.</p>
-<p>Once it clicks, several separate-seeming questions start to share an answer: why many classic muscle cars push in corners, why trail braking works, why smooth drivers are quick, why weight distribution matters and why modern tires changed so much.</p>
-<h2>The circle itself</h2>
-<p>Draw a circle. Its radius is the most grip one tire can produce. The center is zero force; the edge is the limit. Braking pulls the demand toward one side, accelerating toward the other, cornering left and right toward the sides. You can use close to the full radius in one direction, but combine demands — braking and cornering at once — and their combined force has to stay inside the boundary or the tire starts to slide.</p>
-<p>Real tires are not perfect circles. Most can produce a little more force in one direction than another, so engineers often call it a friction ellipse, and the shape changes with load, temperature, pressure and surface. The ESS tire model uses separate braking and cornering limits for each tire class for that reason. The circle is still the right mental picture: grip is shared, not added.</p>
-<div class="callout">Hard braking alone: near the edge. Hard cornering alone: near the edge. Both at full strength together: past the edge — the tire slides.</div>
-<p>That is why braking hard while turning can cost you the corner. Both demands draw on the same supply. What happens next depends on which end of the car runs out first: understeer if it's the front tires, oversteer if it's the rears.</p>
-<div class="section" id="try-it"><div class="section-label">Try it</div><h2>Brake into a corner and watch the tires.</h2>
-<p>Braking and cornering also move <em>load</em> between the tires — and each tire’s circle grows or shrinks with its load. The circles in this experiment show tire load. The lightest tire can still have more grip in reserve than a tire doing more braking or cornering. Move both sliders to see where the load goes.</p>
-<div class="glab" data-glab data-rel="../../" data-tools="tools/load-transfer/" data-article="articles/traction-circle/"></div>
-<script type="module" src="../../assets/grip-lab.js"></script>
-<div class="action-row question-actions">
-<a href="../../replay/#entry" class="btn secondary">Compare braking techniques in Replay</a>
-<button type="button" class="btn secondary" data-save-question hidden>Save this question</button>
-</div><p data-question-status role="status"></p>
-<script type="module" src="../../experience/question-bookmark.mjs"></script></div>
-<h2>Why smooth drivers are fast</h2>
-<p>Fast drivers aren't simply the ones who brake latest or turn hardest. They keep the combined demand close to the edge without going over, and they blend from braking into cornering into acceleration so the demand moves <em>around</em> the edge instead of cutting through the middle.</p>
-<p>A driver who brakes hard, releases abruptly and then turns in tends to leave grip unused between the two, and can overshoot the limit at the transitions. Trailing the brakes into the turn — letting braking fade as cornering builds — keeps the tires closer to their limit through the entry. It also keeps load on the front tires as the car turns in. Same car, same tires, more of the available grip used. How much it helps depends on the car, its brake balance and the corner.</p>
-<h2>Why weight distribution matters to the circle</h2>
-<p>The traction circle applies to each tire separately, and its size grows with the load on that tire — though less than proportionally. A tire's grip per pound of load falls as load rises, which is why sharing load evenly across all four tires gives more total grip than piling it onto two. Under braking, load transfers forward: the front circles grow and the rear circles shrink. In a corner, load moves to the outside tires.</p>
-<p>A nose-heavy car — many classic muscle cars carry well over half their weight on the front axle — starts every corner with the front tires already carrying most of the load. Under braking into a turn, load moves further forward and the lightly loaded rears can be the first to let go. Through the middle of the corner, the heavily loaded fronts often run out first and the car pushes. Tires, springs, bars and alignment can move that balance a long way, but a car whose axles are better matched usually has more predictable limits and makes more of its total grip usable.</p>
-<h2 id="tire-revolution">The tire revolution nobody talks about</h2>
-<p>The size of the circle has changed enormously since the bias-ply era. The ESS tire model puts a typical pre-1975 bias-ply street tire at roughly 0.7 g of peak dry lateral grip, and modern summer performance tires well above that. That is why a heavy modern performance SUV on good tires can corner harder than a much lighter car of the 1970s. The circle got bigger even as cars got heavier.</p>
-<figure class="ig-figure" data-ig-circles><p class="ig-fig-title">The circle got bigger</p>
-<div class="ig-circles"><svg viewBox="0 0 220 220" role="img" aria-label="Peak lateral grip by tire class, drawn as circles: period bias-ply smallest, modern extreme-performance largest"></svg><div data-ig-key></div></div>
-<figcaption>Peak dry lateral grip of one tire, by tire class, from the ESS tire model (class estimates with ranges, not measurements of a specific tire). The marked point sits on the modern limit.</figcaption></figure>
-<p>Tires are a large part of why a modern Corvette is so much faster around a road course than a 1970 Trans Am — alongside brakes, suspension, aerodynamics and power. Weight still matters: on the same tire, a lighter car needs less grip for the same cornering. But a change of tire class can move the limit by more than any realistic weight change on the same car.</p>
-<h2>What this means for a build</h2>
-<p>A useful question for any change isn't just "does this add grip?" It's "does this help the front and rear tires work together, and does it let the driver stay near the edge of the circle more consistently?"</p>
-<ul><li><strong>Weight distribution and placement</strong> set how load is shared front to rear.</li>
-<li><strong>Springs, anti-roll bars and dampers</strong> shape how load is shared between the front and rear tires in a corner, and how quickly it moves.</li>
-<li><strong>Tires suited to the surface and temperature</strong> can increase available grip. Width helps within limits.</li>
-<li><strong>Alignment</strong> helps the tire reach the edge of its circle as the car rolls and steers.</li></ul>
-<p>Power doesn't make the circle bigger. On corner exit it decides how much of the driven tires' circle goes to acceleration, which leaves less for cornering. That is one reason a balanced, well-tired build with moderate power can lap as quickly as one with much more.</p>
-<div class="callout">Many classic muscle cars don't have a power problem. They have a circle problem: tires, balance and suspension that leave grip unused. Improve those and the same car can feel like a different machine.</div>
-<p>Next: <a href="../weight-distribution-50-50/">What 50/50 weight distribution really means →</a></p>
+<main id="main" class="page narrow article ig-article"><div class="kicker">Engineering foundations</div><h1>Understanding the Traction Circle</h1>
+<div class="ess-config" data-ess-vehicle="article" data-lab-root="../../experience/"></div><div class="meta">Endicott Speed Shop · Engineering foundations</div><p class="lede">As you turn in, every bit of braking uses some of the grip you need to steer. Move through a corner below and watch how the tire shares its grip.</p>
 
-<script type="module">
-import { circlesSvg, circleKey } from '../../experience/identity-figures.mjs';
-const fig = document.querySelector('[data-ig-circles]');
-if (fig) { fig.querySelector('svg').innerHTML = circlesSvg(); fig.querySelector('[data-ig-key]').innerHTML = circleKey(); }
-</script>
+<figure class="article-evidence engineering-demo" id="force-circle" data-force-example>
+  <figcaption><strong>Share one tire’s grip</strong></figcaption>
+  <div class="engineering-layout">
+    <div class="engineering-plot">
+      <svg viewBox="0 0 320 240" role="img" aria-labelledby="force-circle-title">
+        <title id="force-circle-title">Longitudinal braking and acceleration on the vertical axis, left and right cornering on the horizontal axis. Dashed projections show the components of a force vector.</title>
+        <defs><marker id="force-tip" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10Z" fill="currentColor"/></marker></defs>
+        <circle class="engineering-envelope" cx="160" cy="120" r="76"/>
+        <path class="engineering-axis" d="M44 120H276M160 20V220"/>
+        <g class="engineering-label" text-anchor="middle">
+          <text x="160" y="14">Accelerate</text><text x="160" y="237">Brake</text>
+          <text x="35" y="104">Left turn</text><text x="285" y="104">Right turn</text>
+        </g>
+        <path class="engineering-projection" data-force-projections d="M206 120V166H160"/>
+        <line class="engineering-vector" data-force-vector x1="160" y1="120" x2="206" y2="166" marker-end="url(#force-tip)"/>
+        <circle cx="160" cy="120" r="3.5" fill="currentColor"/>
+        <circle data-force-end cx="206" cy="166" r="3.5" fill="currentColor"/>
+      </svg>
+      <p class="engineering-caption">Vertical · longitudinal force<br>Horizontal · lateral force</p>
+    </div>
+    <div>
+      <dl class="engineering-results" aria-live="polite">
+        <div><dt>Longitudinal</dt><dd data-force-long>601 N braking</dd></div>
+        <div><dt>Lateral</dt><dd data-force-lateral>601 N right</dd></div>
+        <div><dt>Combined demand</dt><dd data-force-total>850 N · 85% of limit</dd></div>
+      </dl>
+      <div class="engineering-controls" data-force-controls hidden>
+        <label for="force-phase">Corner phase <span data-force-phase aria-hidden="true">Brake and turn</span></label>
+        <input id="force-phase" type="range" min="0" max="180" step="5" value="45">
+        <div class="engineering-scale" aria-hidden="true"><span>Brake</span><span>Turn</span><span>Accelerate</span></div>
+        <label for="force-demand">Grip requested <span data-force-demand aria-hidden="true">85%</span></label>
+        <input id="force-demand" type="range" min="0" max="125" step="5" value="85">
+        <label class="engineering-direction" for="force-direction">Turn direction
+          <select id="force-direction"><option value="1">Right</option><option value="-1">Left</option></select>
+        </label>
+      </div>
+    </div>
+  </div>
+</figure>
+
+<section class="engineering-formula" aria-label="Combined tire force formula">
+  <p class="engineering-equation"><var>F</var> = √(<var>F<sub>x</sub></var><sup>2</sup> + <var>F<sub>y</sub></var><sup>2</sup>)</p>
+  <dl>
+    <div><dt><var>F</var></dt><dd>Combined force requested at one tire (N).</dd></div>
+    <div><dt><var>F<sub>x</sub></var></dt><dd>Longitudinal force (N), positive for acceleration and negative for braking.</dd></div>
+    <div><dt><var>F<sub>y</sub></var></dt><dd>Lateral force (N), positive toward a right turn and negative toward a left turn in this diagram.</dd></div>
+    <div><dt><var>F<sub>max</sub></var></dt><dd>Available force at the tire (N). The example uses a fixed 1,000 N circle.</dd></div>
+  </dl>
+  <p>The tire can meet the request while <var>F</var> ≤ <var>F<sub>max</sub></var>. Braking at 600 N and turning at 800 N gives 1,000 N, right on the example limit.</p>
+  <p class="engineering-assumptions">Idealized, equal grip in all directions at one fixed tire load and road condition.</p>
+</section>
+
+<h2>Trail braking and corner exit</h2>
+<p>Start at <strong>Brake</strong> on the phase slider. As you turn in, gradually release brake pressure while steering demand builds. That is trail braking. It trades some straight-line braking force for cornering force. How much you can blend depends on the car, surface and corner.</p>
+<p>Move past <strong>Turn</strong>. On exit, progressively add throttle as you unwind the steering and free up grip at the driven tires. A sudden throttle increase while the car still needs a lot of cornering force can push a driven tire past its limit.</p>
+<p>A <strong>traction ellipse</strong> is a better sketch when a tire can do more in one direction than another. Real tire limits can also differ between braking and driving. The circle and ellipse both show why braking and turning share a limit.</p>
+
+<h2 id="excess-slip">When more slip gives you less grip</h2>
+<p>Think of pushing a block across a bench. It often takes more force to start it sliding than to keep it sliding. That is the familiar static-versus-kinetic friction comparison. A rolling tire adds a wrinkle. Its rubber flexes through the contact patch, and it typically develops its peak driving or braking force at a finite amount of longitudinal slip.</p>
+
+<figure class="article-evidence engineering-demo" data-slip-example>
+  <figcaption><strong>Move past peak grip</strong></figcaption>
+  <div class="engineering-pair">
+    <div class="engineering-plot">
+      <svg viewBox="0 0 235 160" role="img" aria-labelledby="slip-curve-title">
+        <title id="slip-curve-title">Illustrative tire force curve rising to a peak, then falling as longitudinal slip increases</title>
+        <path class="engineering-axis" d="M38 15V127H222"/>
+        <path class="engineering-curve" data-slip-curve d="M38 127Q51 27 75 27Q139 56 222 65"/>
+        <path class="engineering-projection" d="M75 27V127"/>
+        <text class="engineering-label" x="75" y="20" text-anchor="middle">Peak</text>
+        <text class="engineering-label" x="3" y="33">100%</text><text class="engineering-label" x="16" y="126">0</text>
+        <text class="engineering-label" x="130" y="151" text-anchor="middle">Longitudinal slip →</text>
+        <circle class="engineering-point" data-slip-marker cx="75" cy="27" r="5"/>
+      </svg>
+      <p class="engineering-caption">Force as a share of peak</p>
+    </div>
+    <div class="engineering-plot">
+      <svg viewBox="0 0 128 133" role="img" aria-labelledby="slip-envelope-title">
+        <title id="slip-envelope-title">Available grip envelope compared with the dashed peak-grip envelope</title>
+        <circle class="engineering-envelope" data-slip-envelope cx="64" cy="62" r="47"/>
+        <path class="engineering-axis" d="M10 62H118M64 8V116"/>
+        <circle class="engineering-peak" cx="64" cy="62" r="47"/>
+      </svg>
+      <p class="engineering-caption">Dashed · peak envelope</p>
+    </div>
+  </div>
+  <div class="engineering-controls" data-slip-controls hidden>
+    <label for="tire-slip">Slip on the example scale <span data-slip-region aria-hidden="true">At peak</span></label>
+    <input id="tire-slip" type="range" min="0" max="100" value="20" step="1">
+    <div class="engineering-scale" aria-hidden="true"><span>Rolling</span><span>More slip</span></div>
+  </div>
+  <dl class="engineering-results engineering-results-wide" aria-live="polite">
+    <div><dt>Force on curve</dt><dd data-slip-force>100% of peak</dd></div>
+    <div><dt>Grip retained</dt><dd data-slip-kept>100%</dd></div>
+    <div><dt>Grip reduction</dt><dd data-slip-loss>0%</dd></div>
+  </dl>
+  <p class="engineering-assumptions">Teaching example with an arbitrary slip scale and curve. Below the peak, the tire can build more force. Beyond the peak, the filled circle shrinks with the example force. Real combined-slip limits change by direction and may shrink unevenly.</p>
+</figure>
+
+<p>A driven tire that spins far faster than the car is moving, or a braking tire that stops rolling, can be beyond peak slip. Easing excessive throttle or brake pressure can bring the tire back toward the peak and recover usable force. ABS varies brake pressure to limit lockup. Traction control can reduce drive torque or brake a spinning wheel to limit wheelspin.</p>
+<details>
+  <summary>More about tire slip and the envelope</summary>
+  <p>Longitudinal slip describes how the tire’s rolling speed differs from vehicle speed. Slip angle is the angle between where a wheel points and where it travels. Steering and braking together change both, so a real combined-slip boundary can change shape. The peak and the degree of post-peak force loss depend on the tire, load and surface.</p>
+  <p>Sources: <a href="https://www.nhtsa.gov/sites/nhtsa.gov/files/absperformancefinalreport.pdf" rel="noopener" target="_blank">NHTSA light-vehicle ABS research</a> and <a href="https://saemobilus.sae.org/papers/tire-force-ellipse-friction-ellipse-tire-characteristics-2011-01-0094" rel="noopener" target="_blank">Brach and Brach on the tire-force ellipse</a>.</p>
+</details>
+
+<h2 id="load-sensitivity">How load changes the grip available</h2>
+<p>As a car corners, the outside tire carries more vertical load and can usually produce more force. But each extra pound of load typically adds a little less grip than the previous one. At the same total axle load, the outside tire can gain less than the inside tire loses.</p>
+
+<figure class="article-evidence engineering-demo" data-axle-example>
+  <figcaption><strong>Same axle load, less combined grip</strong></figcaption>
+  <div class="engineering-layout">
+    <div class="engineering-plot">
+      <svg viewBox="0 0 285 191" role="img" aria-labelledby="axle-curve-title">
+        <title id="axle-curve-title">An axle’s two tires move apart along a curve of peak tire force versus vertical load. A dashed straight line represents proportional grip.</title>
+        <path class="engineering-axis" d="M30 10V153H265"/>
+        <path class="engineering-peak" d="M30 153L265 11"/>
+        <path class="engineering-curve" data-axle-curve d="M30 153Q71 110 147 74T265 17"/>
+        <circle class="engineering-point" data-axle-in cx="147.5" cy="82" r="5"/>
+        <circle class="engineering-point engineering-outline" data-axle-out cx="147.5" cy="82" r="7"/>
+        <text class="engineering-label" x="40" y="24">Peak force (N)</text>
+        <text class="engineering-label" x="147" y="179" text-anchor="middle">Vertical load (N) →</text>
+      </svg>
+      <p class="engineering-caption">Solid · tire example. Dashed · proportional grip.<br>Filled dot · inside tire. Ring · outside tire.</p>
+    </div>
+    <div>
+      <div class="engineering-controls" data-axle-controls hidden>
+        <label for="axle-shift">Load transferred outside <span data-axle-shift aria-hidden="true">0 N</span></label>
+        <input id="axle-shift" type="range" min="0" max="900" step="50" value="0">
+      </div>
+      <dl class="engineering-results" aria-live="polite">
+        <div><dt>Inside tire load / grip</dt><dd data-axle-inside>1,000 / 1,000 N</dd></div>
+        <div><dt>Outside tire load / grip</dt><dd data-axle-outside>1,000 / 1,000 N</dd></div>
+        <div><dt>Combined available grip</dt><dd data-axle-grip>2,000 N</dd></div>
+      </dl>
+      <p class="engineering-caption">Combined vertical load stays at 2,000 N. Proportional grip would stay at 2,000 N too.</p>
+    </div>
+  </div>
+  <p class="engineering-assumptions">Illustrative curve for two identical tires at fixed conditions. Usable loads depend on the tire, pressure, temperature, alignment and application.</p>
+</figure>
+
+<p><a href="../spring-rate-vs-wheel-rate/#roll-and-load">See how body roll and axle load transfer differ</a>. Stiffer springs and bars can change the front-to-rear split of load transfer and how the car balances in a turn.</p>
+<details>
+  <summary>More about tire load sensitivity</summary>
+  <p>The solid curve uses an illustrative force proportional to vertical load raised to the power 0.8. This keeps the gain smaller at the heavily loaded tire. The dashed line uses a fixed force per unit of vertical load. See <a href="https://www.tandfonline.com/doi/full/10.1080/00423114.2020.1825753" rel="noopener" target="_blank">the effects of load transfer on lateral tire force</a> for a vehicle-dynamics study with a different tire model.</p>
+</details>
+
+<div class="section" id="try-it"><h2>Apply it to all four tires</h2>
+  <p>Move the braking and cornering sliders to see where the load goes. Circle size here represents <strong>vertical load</strong> on each tire. The experiment holds the example car’s total weight fixed.</p>
+  <div class="glab" data-glab data-rel="../../" data-tools="tools/load-transfer/" data-article="articles/traction-circle/"></div>
+  <script type="module" src="../../assets/grip-lab.js"></script>
+  <div class="action-row question-actions">
+    <a href="../../replay/#entry" class="btn secondary">Compare braking techniques in Replay</a>
+    <button type="button" class="btn secondary" data-save-question hidden>Save this question</button>
+  </div>
+  <p data-question-status role="status"></p>
+  <script type="module" src="../../experience/question-bookmark.mjs"></script>
+</div>
+
+<details id="tire-revolution">
+  <summary>Compare grip across tire eras</summary>
+  <p>Modern performance tires can have more available grip than period street tires. Tires are one reason modern performance cars can corner harder, alongside suspension, brakes and aerodynamics.</p>
+  <figure class="ig-figure" data-ig-circles><p class="ig-fig-title">Peak dry lateral grip by tire class</p>
+    <div class="ig-circles"><svg viewBox="0 0 220 220" role="img" aria-label="Peak lateral grip by tire class, drawn as circles, from period bias-ply to modern extreme-performance tires"></svg><div data-ig-key></div></div>
+    <figcaption>ESS tire-class estimates with ranges. Individual tires and road conditions vary.</figcaption>
+  </figure>
+</details>
+<p>Next: <a href="../weight-distribution-50-50/">What 50/50 weight distribution really means</a>.</p>
+
+<script type="module" src="../../experience/traction-article.mjs"></script>
 <section class="ig-journey" data-ess-journey="articles/traction-circle" id="ess-article-journey" data-lab-root="../../experience/" aria-label="Try it on a car"><noscript><p><a href="../../experience/">Try it on a car</a></p></noscript></section><div class="section"><div class="section-label">Keep going</div><p><a href="../../tools/load-transfer/">Try the Load Transfer Calculator</a> · <a href="../../articles/">All articles</a></p></div></main>
 <footer class="footer"><div class="line"><span class="ig-sign">Measure. Test. Improve.</span><span>© 2026 Endicott Speed Shop · Beta — <a href="../../contact/?from=/articles/traction-circle/">Give feedback</a></span><span><a href="../../privacy/">Privacy</a> · <a href="../../contact/">Contact</a></span><label class="ess-units"><span>Units</span><select data-units-pref aria-label="Measurement units"><option value="us">US customary</option><option value="metric">Metric</option><option value="dual">Both</option></select></label></div></footer>
 <script src="../../assets/site.js"></script>
