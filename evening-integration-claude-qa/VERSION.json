@@ -1,0 +1,11 @@
+{
+  "website_commit": "afec448",
+  "branch": "claude/evening-qa-fixes",
+  "built": "2026-11-29T01:16:06.078Z",
+  "source_note": "Exact release-source HTML and runtime assets, with the staging banner and indexing/analytics protections applied.",
+  "pages": 153,
+  "local_changes": true,
+  "editorial_review": false,
+  "notes": "Unlisted development site. Noindex on every page, robots.txt disallows all, no sitemap and no production analytics. Claude QA copy: Work's staged tree plus three fixes from afec448 (result-bar text size, Commons host, regenerated Plan description).",
+  "base": "43a77857a5ece4d8722fdc48ffdd9f9c522b6490 (Work evening-integration staging df464fc)"
+}
