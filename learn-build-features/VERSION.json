@@ -1,10 +1,10 @@
 {
-  "website_commit": "aa83e8a5ade264985fbe1249859eb2264a9e6305",
+  "website_commit": "1ada93da6bb8cd577cb4684fab4ff6beda30cd24",
   "branch": "claude/editorial-features",
   "local_changes": true,
-  "built": "2026-11-28 16:12 PST",
-  "source_note": "claude/editorial-features aa83e8a",
-  "pages": 159,
+  "built": "2026-11-28 16:33 PST",
+  "source_note": "claude/editorial-features 1ada93d",
+  "pages": 160,
   "editorial_review": false,
   "notes": "Unlisted development site. noindex on every page, robots.txt disallows all, no sitemap, no analytics."
 }
