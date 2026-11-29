@@ -1,9 +1,9 @@
 {
-  "website_commit": "e41da4524d1fe50bf971c046fd1194a483bc5a19",
+  "website_commit": "0146b16d5f47ac31a04a03a33bc30c12ff568f9c",
   "branch": "integration/ess-evening-2026-11-28",
   "local_changes": false,
-  "built": "2026-11-29 07:26 PST",
-  "source_note": "Sunday editorial refinement and 50/50 Replay continuity",
+  "built": "2026-11-29 07:32 PST",
+  "source_note": "Sunday editorial refinement, 50/50 Replay continuity and article/vehicle source tabs",
   "pages": 153,
   "editorial_review": false,
   "notes": "Unlisted development site. noindex on every page, robots.txt disallows all, no sitemap, no analytics."
