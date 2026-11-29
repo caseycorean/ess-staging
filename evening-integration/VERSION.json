@@ -1,10 +1,7 @@
 {
-  "website_commit": "43a77857a5ece4d8722fdc48ffdd9f9c522b6490",
+  "website_commit": "2e367615c23a1699ceb90a87c63e0a8b98944046",
   "branch": "integration/ess-evening-2026-11-28",
-  "built": "2026-11-29T01:16:06.078Z",
-  "source_note": "Exact release-source HTML and runtime assets, with the staging banner and indexing/analytics protections applied.",
+  "built": "2026-11-29T06:16:54.519Z",
   "pages": 153,
-  "local_changes": false,
-  "editorial_review": false,
-  "notes": "Unlisted development site. Noindex on every page, robots.txt disallows all, no sitemap and no production analytics."
+  "notes": "Unlisted preview; noindex, no sitemap, no production analytics."
 }

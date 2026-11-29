@@ -54,7 +54,7 @@
 .sg-bar-name b { display: block; font-size: 1.05rem; font-weight: 600; }
 .sg-bar-name small { font-size: .82rem; }
 .sg-pairs { display: flex; flex-wrap: wrap; gap: 4px 22px; }
-.sg-pair span { display: block; font-size: .72rem; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
+.sg-pair > span { display: block; font-size: .72rem; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
 .sg-pair b { font-size: 1.3rem; font-weight: 600; font-variant-numeric: tabular-nums; }
 .sg-pair b i { font-style: normal; color: var(--muted); font-weight: 400; margin: 0 2px; }
 .sg-pair b em { font-style: normal; font-size: .8rem; color: var(--muted); font-weight: 400; margin-left: 3px; }
@@ -267,7 +267,7 @@ a.btn-small { text-decoration: none; display: inline-block; }
   .sg-two { grid-template-columns: minmax(0, 1fr); }
   .sg-bar-in { grid-template-columns: minmax(0, 1fr) auto; padding: 8px 12px; gap: 4px 12px; }
   .sg-bar-name { display: none; }
-  .sg-pairs { gap: 2px 14px; flex-wrap: nowrap; } .sg-pair b { font-size: 1.05rem; } .sg-pair span { font-size: .64rem; }
+  .sg-pairs { gap: 2px 14px; flex-wrap: nowrap; } .sg-pair b { font-size: 1.05rem; } .sg-pair > span { font-size: .75rem; }
   .sg-bar-more > summary { padding: 0 12px; font-size: .88rem; }
   .sg-tires button { grid-template-columns: minmax(0, 1fr) 5.6rem; } .sg-t-bar { grid-column: 1 / -1; grid-row: 2; } .sg-t-g { grid-column: 1; text-align: left; }
   .sg-ladder li { grid-template-columns: 3.8rem minmax(0, 1fr) 4.6rem; gap: 8px; }

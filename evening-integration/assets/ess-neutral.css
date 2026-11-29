@@ -594,9 +594,16 @@ body[data-ess-tone=neutral][data-ess-tone]{
   [data-ess-tone=neutral] .rp-head-actions{display:flex;flex-wrap:wrap;gap:.4rem}
   [data-ess-tone=neutral] .rp-head-actions .button{min-height:44px}
 }
-/* Article tables are short: let them fit the phone width (wrap) instead of scrolling sideways */
-@media(max-width:860px){[data-ess-tone=neutral] .article table.data{min-width:0;width:100%}
-  [data-ess-tone=neutral] .article table.data :is(th,td){padding:.4rem .35rem;font-size:.92rem;overflow-wrap:anywhere}}
+/* Article tables can wrap at spaces so long values do not squeeze labels to one letter per line. */
+@media(max-width:860px){
+  [data-ess-tone=neutral] .article table.data{min-width:0;width:100%}
+  [data-ess-tone=neutral] .article table.data :is(th,td){
+    padding:.4rem .35rem;font-size:.92rem;white-space:normal;overflow-wrap:normal
+  }
+}
+@media(max-width:360px){
+  [data-ess-tone=neutral] .article table.data :is(th,td){padding-inline:.2rem}
+}
 /* Editorial figures (owner 28 Nov): one reusable figure style for photos, drawings and comparisons, with credit */
 [data-ess-tone=neutral] .ess-fig{margin:1.4rem 0;padding:0}
 [data-ess-tone=neutral] .ess-fig img{display:block;width:100%;height:auto;border:1px solid var(--np-rule);border-radius:var(--np-radius);background:#fff}
