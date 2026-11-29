@@ -131,10 +131,12 @@ body.ess-theme.weight-tool { --card: var(--ess-panel); --border: var(--ess-line)
 .spring-demo p.spring-demo-result { margin: .25rem 0 .5rem; }
 .spring-demo-result > strong { font-size: 1.35rem; }
 .spring-demo-result span { display: block; font-size: .89rem; }
-.spring-demo-controls label { display: flex; flex-wrap: wrap; gap: .25rem .55rem; font-weight: 600; }
+.spring-demo-controls label { margin: 0 .4rem 0 0; font-weight: 600; }
 .spring-demo-controls output { color: var(--np-copy,#42464c); font-variant-numeric: tabular-nums; }
 .spring-demo-controls input[type="range"] { display: block; width: 100%; min-height: 32px; margin: 0; accent-color: var(--np-blue,#24526f); }
-.spring-formula span { display: block; margin-top: .35rem; }
+.spring-formula dl { margin: .55rem 0 0; }
+.spring-formula dt { font-weight: 600; }
+.spring-formula dd { margin: 0 0 .35rem; }
 @media (min-width: 650px) {
   .spring-demo-controls:not([hidden]) { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
 }

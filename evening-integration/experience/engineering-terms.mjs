@@ -8,9 +8,9 @@ const definitions = {
   'traction circle': ['A way to show how much tire grip is available for braking, accelerating and cornering at the same time.', '../articles/traction-circle/'],
   'one-foot rollout': ['The elapsed-time clock starts after the car travels its first foot. The Replay stage still follows motion from the start.'],
 };
-export function term(name) {
+export function term(name, { link = true } = {}) {
   const definition = definitions[name];
   if (!definition) return '';
   const [text, href] = definition;
-  return `<details class="ess-term"><summary aria-label="Define ${name}">ⓘ</summary><span>${text}${href ? ` <a href="${new URL(href, import.meta.url).href}">Explore this</a>` : ''}</span></details>`;
+  return `<details class="ess-term"><summary aria-label="Define ${name}">ⓘ</summary><span>${text}${link && href ? ` <a href="${new URL(href, import.meta.url).href}">Explore this</a>` : ''}</span></details>`;
 }

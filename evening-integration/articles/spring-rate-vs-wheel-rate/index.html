@@ -4,14 +4,14 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Why the Same Spring Can Feel Softer at the Wheel | Endicott Speed Shop</title>
-<meta name="description" content="Compare two installations of the same spring and repeat the calculation in the ESS tool.">
+<meta name="description" content="Move a spring along a suspension arm to see how mounting position changes wheel rate.">
 
 
 <link rel="canonical" href="https://endicottspeedshop.com/articles/spring-rate-vs-wheel-rate/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Endicott Speed Shop">
 <meta property="og:title" content="Why the Same Spring Can Feel Softer at the Wheel | Endicott Speed Shop">
-<meta property="og:description" content="Compare two installations of the same spring and repeat the calculation in the ESS tool.">
+<meta property="og:description" content="Move a spring along a suspension arm to see how mounting position changes wheel rate.">
 <meta property="og:url" content="https://endicottspeedshop.com/articles/spring-rate-vs-wheel-rate/">
 <meta property="og:image" content="https://endicottspeedshop.com/logo-round.png">
 <meta property="og:image:width" content="1536">
@@ -32,7 +32,7 @@
 <link rel="stylesheet" href="../../assets/candidate-a/ess-a-theme.css">
 <link rel="stylesheet" href="../../assets/ess-neutral.css"><meta name="robots" content="noindex,nofollow">
 </head>
-<body class="ess-theme" data-ess-brand="speed" data-ess-skin="candidate-a" data-ess-tone="neutral"><div class="ess-staging-banner" role="note" style="position:relative;z-index:9999;background:#8a1c1c;color:#fff;font:600 13px/1.35 system-ui,sans-serif;padding:6px 12px;text-align:center">Evening release preview · 1f5ac66 · <a href="https://endicottspeedshop.com/" style="color:#fff;text-decoration:underline">Live site</a></div>
+<body class="ess-theme" data-ess-brand="speed" data-ess-skin="candidate-a" data-ess-tone="neutral"><div class="ess-staging-banner" role="note" style="position:relative;z-index:9999;background:#8a1c1c;color:#fff;font:600 13px/1.35 -apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Arial,sans-serif;padding:6px 12px;text-align:center">Sunday editorial preview · e41da45 · Not the live site, results still being checked · <a href="https://endicottspeedshop.com/" style="color:#fff;text-decoration:underline">endicottspeedshop.com</a></div>
 <a class="vr-skip" href="#main">Skip to content</a>
 <!-- ess-shell:start -->
 <header class="site-header ess-global" data-ess-current="Learn">
@@ -69,11 +69,12 @@
       </nav>
     </dialog>
 <!-- ess-shell:end -->
-<main id="main" class="page narrow article ig-article"><nav class="ess-crumbs" aria-label="Breadcrumb"><a href="../../">Home</a> / <a href="../">Articles</a> / <span aria-current="page">Why the Same Spring Can Feel Softer at the Wheel</span></nav><div class="kicker">Engineering foundations</div><h1>Why the Same Spring Can Feel Softer at the Wheel</h1><p class="lede">Move the spring closer to the wheel and the same spring feels stiffer. Try it on this simplified suspension arm.</p>
+<main id="main" class="page narrow article ig-article"><nav class="ess-crumbs" aria-label="Breadcrumb"><a href="../../">Home</a> / <a href="../">Articles</a> / <span aria-current="page">Why the Same Spring Can Feel Softer at the Wheel</span></nav><div class="kicker">Engineering foundations</div><h1>Why the Same Spring Can Feel Softer at the Wheel</h1><p class="lede">The same 500 lb/in spring can feel much softer at the wheel. Move it along this suspension arm and watch the wheel rate change.</p>
 
 <figure class="article-evidence spring-demo">
   <figcaption><strong>One spring, different mounting points</strong></figcaption>
-  <svg viewBox="0 0 300 100" role="img" aria-label="Suspension arm with its pivot at left, a spring mounted partway along the arm, and the wheel at right">
+  <svg viewBox="0 0 300 100" role="img" aria-labelledby="spring-diagram-title">
+    <title id="spring-diagram-title">Side-to-side view of a suspension arm with its pivot at left, a coil spring along the arm, and the wheel at right</title>
     <path d="M26 72H264" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>
     <circle cx="26" cy="72" r="7" fill="var(--np-blue,#24526f)"/>
     <rect x="254" y="29" width="20" height="50" rx="8" fill="currentColor"/>
@@ -85,21 +86,27 @@
   </svg>
   <p class="spring-demo-result" aria-live="polite"><strong data-example-rate>151 lb/in</strong> at the wheel <span>· <strong data-example-travel>0.55 in</strong> spring travel per inch of wheel travel</span></p>
   <div class="spring-demo-controls" data-wheel-example hidden>
-    <div><label for="example-motion">Spring mount <output id="example-motion-value" for="example-motion">55% along arm</output></label>
-      <input id="example-motion" type="range" min="40" max="100" step="1" value="55"></div>
-    <div><label for="example-spring">Spring rate <output id="example-spring-value" for="example-spring">500 lb/in</output></label>
-      <input id="example-spring" type="range" min="100" max="1000" step="25" value="500"></div>
+    <div><label for="example-motion">Spring mount </label><output id="example-motion-value" for="example-motion" aria-live="off">55% along arm</output>
+      <input id="example-motion" type="range" min="40" max="100" step="1" value="55" aria-valuetext="55% along the arm"></div>
+    <div><label for="example-spring">Spring rate </label><output id="example-spring-value" for="example-spring" aria-live="off">500 lb/in</output>
+      <input id="example-spring" type="range" min="100" max="1000" step="25" value="500" aria-valuetext="500 pounds per inch"></div>
   </div>
 </figure>
 
 <h2>Why the same spring feels different</h2>
-<p>The wheel is at the far end of the arm. A spring mounted closer to the pivot moves less when the wheel comes up. The arm also gives the wheel more leverage against the spring. Those two effects multiply.</p>
-<p class="callout spring-formula"><strong>Wheel rate ≈ spring rate × motion ratio<sup>2</sup></strong><span>Motion ratio = spring compression ÷ vertical wheel travel</span></p>
+<p>The wheel is at the far end of the arm. A spring mounted closer to the pivot compresses less when the wheel rises, so it builds less force. The arm also gives the wheel more leverage against that force. Motion ratio accounts for each effect, which is why it appears twice in the wheel-rate calculation.</p>
+<div class="callout spring-formula">
+  <strong>Wheel rate ≈ spring rate × motion ratio<sup>2</sup></strong>
+  <dl>
+    <dt>Wheel rate</dt><dd>Extra force felt at the wheel per inch of vertical travel (lb/in).</dd>
+    <dt>Spring rate</dt><dd>Extra spring force per inch of spring compression (lb/in).</dd>
+    <dt>Motion ratio</dt><dd>Spring compression ÷ vertical wheel travel, measured with the same units.</dd>
+  </dl>
+</div>
 <p>At 55% along the arm, an inch of wheel travel compresses the spring about 0.55 inch in this example. A 500 lb/in spring gives <strong>500 × 0.55<sup>2</sup> ≈ 151 lb/in</strong> at the wheel. Move the spring to 70% and the rate rises to <strong>245 lb/in</strong>.</p>
-<p><a class="btn primary" href="../../tools/spring-rate/">Try your numbers in the Spring Rate Calculator</a></p>
-
-<h2>What the calculator adds</h2>
-<p>Wheel rate tells you how much force the suspension supplies per inch of wheel travel. The tire deflects too. Enter its stiffness to see the combined ride rate, and enter the weight supported by the springs to estimate how quickly the car bounces after a bump.</p>
+<h2>Try it with your setup</h2>
+<p>The calculator adds tire stiffness to estimate how soft the tire and spring feel together. It also uses the weight supported by the springs to estimate how quickly the car bounces after a bump.</p>
+<p><a class="btn primary" href="../../tools/spring-rate/">Open the Spring Rate Calculator</a></p>
 <details>
   <summary>Measurement notes and worked calculator example</summary>
   <p>The diagram uses a straight arm and a vertical spring near ride height. On a real car, measure spring compression along its own axis over a small amount of vertical wheel travel. Use that installed ratio with the calculator angle set to zero. If using separate arm geometry and spring angle, enter both once. Check whether your worksheet lists spring travel over wheel travel or its reciprocal. Changing leverage through travel, preload and bump stops can change the result.</p>

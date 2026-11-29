@@ -101,6 +101,43 @@ export function changeLabel(c) {
   if (c.cg) out.push(`CG ${c.cg > 0 ? '+' : '−'}${Math.abs(c.cg)} in`);
   return out.join(', ');
 }
+// Quick changes are labelled presets for the whole Replay change on one quantity (not increments): one tap applies the
+// preset, a second tap on the same (pressed) preset removes just that quantity, and other changes are kept. Owner 50/50
+// walkthrough 29 Nov: the chips could not be turned off, and "CG 1 in lower" silently replaced an exact −2 in with −1 in.
+const PART_LABEL = {
+  tire: c => tireGrip[c.tire] ? tireGrip[c.tire].label.replace(/ \(.*\)$/, '') : '',
+  weight: c => `${c.weight > 0 ? '+' : '−'}${Math.abs(c.weight)} lb`,
+  power: c => `${c.power > 0 ? '+' : '−'}${Math.abs(c.power)}% power`,
+  cg: c => `CG ${c.cg > 0 ? '+' : '−'}${Math.abs(c.cg)} in`,
+};
+/** The applied changes one by one, [key, label], so each can be removed on its own. */
+export function changeParts(c) {
+  if (!c) return [];
+  return Object.keys(PART_LABEL).filter(k => c[k]).map(k => [k, PART_LABEL[k](c)]).filter(([, l]) => l);
+}
+/** 'on' when the preset is applied; 'replaces' (with the label it would replace) when that quantity holds another value. */
+export function quickChangeState(cur, patch) {
+  const keys = Object.keys(patch).filter(k => patch[k]);
+  if (keys.length && keys.every(k => cur?.[k] === patch[k])) return { state: 'on' };
+  const other = keys.filter(k => cur?.[k] && cur[k] !== patch[k]);
+  return other.length ? { state: 'replaces', replaces: other.map(k => PART_LABEL[k](cur)).join(', ') } : { state: 'off' };
+}
+/** Tap on a quick change: apply it, or remove only its quantity when it is already applied. */
+export function toggleQuickChange(cur, patch) {
+  const base = { ...NO_CHANGE, ...(cur ?? {}) };
+  if (quickChangeState(base, patch).state !== 'on') return { ...base, ...patch };
+  for (const k of Object.keys(patch)) base[k] = NO_CHANGE[k];
+  return base;
+}
+/** Remove one quantity from the Replay change, keeping the rest. */
+export function removeChange(cur, key) {
+  return Object.hasOwn(NO_CHANGE, key) ? { ...NO_CHANGE, ...(cur ?? {}), [key]: NO_CHANGE[key] } : { ...NO_CHANGE, ...(cur ?? {}) };
+}
+// Tests where the model's result does not depend on total weight: grip available and grip needed both scale with
+// weight (tire nominal load = the car's own static load), so only aero and rounding move. Said beside the change.
+export const WEIGHT_NEUTRAL = new Set(['brake', 'corner', 'entry']);
+export const WEIGHT_NEUTRAL_NOTE = 'In this model, total weight alone barely changes this test: the grip available and the grip needed both grow with weight. Real tires favour the lighter car slightly, which is not shown. Weight still matters for acceleration and corner exit.';
+
 /** Quick changes offered as one tap, relevant to the experiment. */
 export function quickChanges(key, v) {
   const next = Object.entries(tireGrip).filter(([k, t]) => k !== 'dragRadial' && t.mu > (v?.grip ?? 1) + .02).sort((a, b) => a[1].mu - b[1].mu)[0];

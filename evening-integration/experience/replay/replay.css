@@ -140,6 +140,8 @@
 .rp-edit{margin:.6rem 0;padding:.65rem .75rem;border:1px solid var(--rp-line);border-radius:8px;background:var(--rp-sheet)}
 .rp-edit h3{margin:0 0 .35rem;font-size:1.05rem}
 .rp-applied{margin:.4rem 0;overflow-wrap:anywhere}
+.rp-remove{font:inherit;font-size:.86rem;min-height:44px;padding:4px 12px;margin:2px 0;border:1px solid var(--rp-line);border-radius:99px;background:var(--rp-sheet);color:var(--rp-text);cursor:pointer}
+.rp-chips button small{font-size:.78em;opacity:.8}
 .rp-edit .rp-chips button,.rp-modes button{min-height:44px}
 .rp-tire{display:flex;flex-wrap:wrap;align-items:center;gap:.25rem .65rem;margin:.55rem 0}
 .rp-tire select{min-height:44px;max-width:100%;font:inherit;border:1px solid var(--rp-line);border-radius:6px;padding:.35rem}

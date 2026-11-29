@@ -2,7 +2,7 @@
 // Pick an experiment and two cars (or one car and a change); the shared engine runs each lane, the stage replays the
 // calculated traces, and the visitor can share a link that reopens the same comparison or save a picture of it.
 // Reads the working setup, with updates limited to explicit adoption.
-import { EXPERIMENTS, EXPERIMENT_KEYS, REPLAY_NOTE, NO_CHANGE, MATCHUPS, readiness, nextExperiments, publishedCompare, USUAL_ERROR_PCT, estimatedInputs, quickChanges, runLane, road, summarize, replayDuration, laneTags, laneVehicle, vehicleName, changeLabel, isChanged } from './runs.mjs';
+import { EXPERIMENTS, EXPERIMENT_KEYS, REPLAY_NOTE, NO_CHANGE, MATCHUPS, readiness, nextExperiments, publishedCompare, USUAL_ERROR_PCT, estimatedInputs, quickChanges, runLane, road, summarize, replayDuration, laneTags, laneVehicle, vehicleName, changeLabel, isChanged, changeParts, quickChangeState, toggleQuickChange, removeChange, WEIGHT_NEUTRAL, WEIGHT_NEUTRAL_NOTE } from './runs.mjs';
 import { encodeState, decodeState, cleanParams, cleanLane, LIMITS, replayInputSuffix } from './share-state.mjs';
 import { createStage, laneColor, liveFigure, LANE_STYLES } from './stage.mjs';
 import { drawShareCard } from './share-card.mjs';
@@ -77,7 +77,10 @@ function initialState() {
     return;
   }
   if (EXPERIMENTS[hashKey]) S.x = hashKey;
-  if (asked && Object.hasOwn(vehicles, asked)) {
+  // Owner 50/50 walkthrough 29 Nov: an article's "Watch two cars…" link names the car it showed (?car=id). When that is
+  // the visitor's working vehicle, keep its changes instead of quietly loading the stock record.
+  const working = active && asked ? workingSnapshot(active) : null;
+  if (asked && Object.hasOwn(vehicles, asked) && working?.id !== asked) {
     S.a = { id: asked, change: NO_CHANGE };
     S.context = 'Example matchup';
   } else if (active) {
@@ -233,11 +236,14 @@ function renderCompare(ls) {
       <h3 id="rp-edit-heading" tabindex="-1">Modify ${esc(editName(ls))}</h3>
       ${S.mode === 'car' ? `<div class="rp-chips" role="group" aria-label="Choose which car to modify">${ls.map((item, i) =>
         `<button type="button" data-edit-target="${i}" aria-pressed="${S.target === i}">Car ${i === 0 ? 'A' : 'B'} · ${esc(shortName(item))}</button>`).join('')}</div>` : ''}
-      <p class="rp-applied"><strong>Replay changes</strong> · ${esc(applied || 'None')}.</p>
+      <p class="rp-applied"><strong>Replay changes</strong> · ${applied ? changeParts(cur).map(([k, l]) =>
+        `<button type="button" class="rp-remove" data-remove-change="${esc(k)}" aria-label="Remove ${esc(l)}">${esc(l)} <span aria-hidden="true">×</span></button>`).join(' ') : 'None.'}</p>
+      ${cur.weight && WEIGHT_NEUTRAL.has(S.x) ? `<p class="rp-note" data-weight-note>${esc(WEIGHT_NEUTRAL_NOTE)}</p>` : ''}
       ${S.mode === 'change' ? '<p class="rp-note">Changes apply to the after setup. The before setup stays as loaded.</p>' : ''}
       <div class="rp-chips" role="group" aria-label="Quick changes">${quickChanges(S.x, baseline).map(([c, label]) => {
         const patch = Object.fromEntries(Object.entries(c).filter(([, value]) => value));
-        return `<button type="button" data-change='${esc(JSON.stringify(patch))}' aria-pressed="${Object.entries(patch).every(([k, value]) => cur[k] === value)}">${esc(label)}</button>`;
+        const q = quickChangeState(cur, patch);
+        return `<button type="button" data-change='${esc(JSON.stringify(patch))}' aria-pressed="${q.state === 'on'}"${q.state === 'on' ? ` title="Tap again to remove"` : ''}>${esc(label)}${q.state === 'replaces' ? ` <small>(replaces ${esc(q.replaces)})</small>` : ''}</button>`;
       }).join('')}</div>
       <label class="rp-tire"><span>Replay tire override</span><select data-replay-tire>
         <option value="">Use the loaded setup’s tires</option>
@@ -455,8 +461,17 @@ root.addEventListener('click', async e => {
     renderCompare(lastLanes); renderNext(lastRuns);
     root.querySelector(`[data-edit-target="${S.target}"]`)?.focus({preventScroll:true}); return;
   }
+  if (d.removeChange) {
+    const current = lastLanes[editIndex()];
+    setEdit({...current, change: removeChange(current.change, d.removeChange)});
+    run();
+    ($('[data-remove-change]') ?? $('[data-clear-changes]'))?.focus({preventScroll:true});
+    return;
+  }
   if (d.change) {
-    applyPatch(JSON.parse(d.change));
+    const current = lastLanes[editIndex()];
+    setEdit({...current, change: toggleQuickChange(current.change, JSON.parse(d.change))});
+    run();
     [...root.querySelectorAll('[data-change]')].find(button => button.dataset.change === d.change)?.focus({preventScroll:true});
     return;
   }

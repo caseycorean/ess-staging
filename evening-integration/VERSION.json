@@ -1,7 +1,10 @@
 {
-  "website_commit": "1f5ac66b05554ec8a7aa61ff84e3cdbb48b11166",
+  "website_commit": "e41da4524d1fe50bf971c046fd1194a483bc5a19",
   "branch": "integration/ess-evening-2026-11-28",
-  "built": "2026-11-29T13:10:20.509Z",
+  "local_changes": false,
+  "built": "2026-11-29 07:26 PST",
+  "source_note": "Sunday editorial refinement and 50/50 Replay continuity",
   "pages": 153,
-  "notes": "Unlisted preview; noindex, no sitemap, no production analytics."
+  "editorial_review": false,
+  "notes": "Unlisted development site. noindex on every page, robots.txt disallows all, no sitemap, no analytics."
 }

@@ -32,7 +32,7 @@
 <link rel="stylesheet" href="../../assets/candidate-a/ess-a-theme.css">
 <link rel="stylesheet" href="../../assets/ess-neutral.css"><meta name="robots" content="noindex,nofollow">
 </head>
-<body class="ess-theme" data-ess-brand="speed" data-ess-skin="candidate-a" data-ess-tone="neutral"><div class="ess-staging-banner" role="note" style="position:relative;z-index:9999;background:#8a1c1c;color:#fff;font:600 13px/1.35 system-ui,sans-serif;padding:6px 12px;text-align:center">Evening release preview · 1f5ac66 · <a href="https://endicottspeedshop.com/" style="color:#fff;text-decoration:underline">Live site</a></div>
+<body class="ess-theme" data-ess-brand="speed" data-ess-skin="candidate-a" data-ess-tone="neutral"><div class="ess-staging-banner" role="note" style="position:relative;z-index:9999;background:#8a1c1c;color:#fff;font:600 13px/1.35 -apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Arial,sans-serif;padding:6px 12px;text-align:center">Sunday editorial preview · e41da45 · Not the live site, results still being checked · <a href="https://endicottspeedshop.com/" style="color:#fff;text-decoration:underline">endicottspeedshop.com</a></div>
 <a class="vr-skip" href="#main">Skip to content</a>
 <!-- ess-shell:start -->
 <header class="site-header ess-global" data-ess-current="Learn">
@@ -87,7 +87,7 @@
 <div><div class="spring-field-label"><label for="mf">Motion ratio</label><span data-motion-definition></span></div><input id="mf" inputmode="decimal" value="0.55"></div>
 <div><label for="af">Spring angle from vertical (°)</label><input id="af" inputmode="decimal" value="0"></div>
 <div><label for="tgf">Target frequency (Hz, optional)</label><input id="tgf" inputmode="decimal" value=""></div></div>
-<p class="hint">Motion ratio = how far the spring compresses when the wheel moves 1 inch. For a coil spring on the lower control arm, measure from the arm's inner pivot to the spring's center and divide by the distance from the pivot to the ball joint. The example 0.55 is a typical value for this kind of front end (judgment, not measured).</p></div>
+<p class="hint">If you measured spring compression ÷ wheel travel on the car, enter that ratio and leave the spring angle at 0°. For an estimate from a lower control arm, divide the pivot-to-spring distance by the pivot-to-ball-joint distance and enter the spring angle separately. The example ratio of 0.55 is illustrative.</p></div>
 <div class="panel"><h2>Rear springs</h2><div class="fields">
 <div><label for="sr">Spring rate (lb/in)</label><input id="sr" inputmode="decimal" value="150"></div>
 <div><div class="spring-field-label"><label for="mr">Motion ratio</label><span data-motion-definition></span></div><input id="mr" inputmode="decimal" value="1"></div>
@@ -118,7 +118,7 @@
 <script type="module">
 import { ride, springForFrequency } from "../../engine/loads.mjs";
 import { term } from "../../experience/engineering-terms.mjs";
-for (const node of document.querySelectorAll("[data-motion-definition]")) node.outerHTML = term("motion ratio");
+for (const node of document.querySelectorAll("[data-motion-definition]")) node.outerHTML = term("motion ratio", { link: false });
 (function(){
 function num(v){v=(v||'').toString().trim().replace(/,/g,'');if(v==='')return null;if(!/^[-+]?(\d+\.?\d*|\.\d+)$/.test(v))return NaN;return parseFloat(v)}
 function f(v,d){return v.toLocaleString(undefined,{minimumFractionDigits:d,maximumFractionDigits:d})}

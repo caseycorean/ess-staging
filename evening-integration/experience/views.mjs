@@ -284,7 +284,7 @@ export function toolsView(state, settings, bridgeHash, saved) {
     <div class="tool-grid">
       <section class="panel content-panel">
         <h2>Load transfer</h2>
-        <p class="quiet small">Turning right. Example roll stiffness and roll-center inputs match the ESS Grip Lab.</p>
+        <p class="quiet small">Turning right. Example roll stiffness and roll-center inputs match the ESS Tire Load Experiment.</p>
         <div class="tool-controls">${slider('brake','Braking', settings.brake, 'g', 0, 1.2, .01)}
         ${slider('lateral','Cornering', settings.lateral, 'g', 0, 1.2, .01)}</div>
         <div id="load-result">${result.loads}</div>

@@ -12,6 +12,8 @@ if (controls) {
     demo.querySelector('[data-spring-mount]').setAttribute('transform', `translate(${26 + 238 * ratio} 0)`);
     demo.querySelector('[data-example-travel]').textContent = ratio.toFixed(2) + ' in';
     demo.querySelector('[data-example-rate]').textContent = Math.round(result.wheel) + ' lb/in';
+    mount.setAttribute('aria-valuetext', mount.value + '% along the arm');
+    spring.setAttribute('aria-valuetext', stiffness + ' pounds per inch');
     controls.querySelector('#example-motion-value').textContent = mount.value + '% along arm';
     controls.querySelector('#example-spring-value').textContent = stiffness + ' lb/in';
   };
@@ -59,5 +61,6 @@ if (directory) {
     status.textContent = query ? (total === 1 ? '1 result' : total + ' results') : '';
   };
   search.addEventListener('input', update);
+  update();
   search.closest('.article-directory-search').hidden = false;
 }
