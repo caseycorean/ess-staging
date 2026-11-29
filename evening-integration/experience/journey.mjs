@@ -179,16 +179,19 @@ export function journeyHtml(planKey, labRoot, active) {
       <b class="ig-exp-gain ${x.dEt > .004 ? 'worse' : ''}">${escape(gain)}</b>
       <span class="ig-exp-what">${escape(x.what)}</span>
       <span class="ig-exp-fx">${escape([etLine, x.fx].filter(Boolean).join(' · '))}</span>
-      <span class="ig-exp-go">Try it in the Lab →</span></a></li>`;
+      <span class="ig-exp-go">Try this change →</span></a></li>`;
   }).join('');
+  const watch = plan.watch ? `<p class="ig-journey-watch"><a href="${escape(watchHref(labRoot, plan.watch, setup.id))}">▶ ${escape(WATCH[plan.watch])}</a></p>` : '';
+  const watchLast = planKey === 'articles/weight-distribution-50-50';
   return `<p class="ig-eyebrow">Try it on a car</p><h2>${escape(plan.title)}</h2><p class="ig-journey-copy">${escape(plan.copy)}</p>
     <div class="ig-journey-car"><div class="ig-journey-head"><strong>${name}${isExample ? ' <small>example</small>' : ' <small>your car</small>'}</strong>
       <span>${tree(before.status, { label: false })} Launch: ${escape(lights[before.status].word.toLowerCase())}</span></div>
       <p class="ig-journey-facts">${facts || 'This car needs more data for a run: ' + escape(m.quarterMissing.join(', '))}</p>
       ${plan.chart ? gearChart(m.gearRows, { interactive: false, compact: true, label: `${setupName(setup)}: share of tire grip used in each gear` }) + `<p class="ig-journey-find">${finding(m)}</p>` : ''}
     </div>
-    ${plan.watch ? `<p class="ig-journey-watch"><a href="${escape(watchHref(labRoot, plan.watch, setup.id))}">▶ ${escape(WATCH[plan.watch])}</a></p>` : ''}
-    ${rows ? `<ol class="ig-exp-list">${rows}</ol>` : '<p>No experiment applies to this car yet. Open it in the Lab to add the missing data.</p>'}
+    ${watchLast ? '' : watch}
+    ${rows ? `<ol class="ig-exp-list">${rows}</ol>` : '<p>No experiment applies to this car yet. Open it in Build to add the missing data.</p>'}
+    ${watchLast ? watch : ''}
     <p class="ig-journey-note">Model estimates for ${name}${isExample ? '. Choose your own car with the vehicle panel at the top of the page' : ''}. <a href="${escape(labRoot)}#performance">Gearing and traction</a> · <a href="${escape(labRoot)}#build">Build</a> · <a href="${escape(labRoot)}#garage">My Garage</a></p>`;
 }
 

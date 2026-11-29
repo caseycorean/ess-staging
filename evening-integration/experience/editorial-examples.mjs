@@ -1,21 +1,23 @@
 import { ride } from '../engine/loads.mjs';
 
-const spring = document.querySelector('[data-wheel-example]');
-if (spring) {
-  const slider = spring.querySelector('input');
-  const motion = spring.querySelector('output');
-  const wheel = spring.querySelector('[data-example-rate]');
-  const rate = spring.querySelector('[data-example-ride]');
+const controls = document.querySelector('[data-wheel-example]');
+if (controls) {
+  const demo = controls.closest('figure');
+  const mount = controls.querySelector('#example-motion');
+  const spring = controls.querySelector('#example-spring');
   const update = () => {
-    const ratio = Number(slider.value);
-    const result = ride({ cornerLb: 891, unsprung: 95, spring: 500, motion: ratio, tireRate: 1400 });
-    motion.textContent = ratio.toFixed(2);
-    wheel.textContent = Math.round(result.wheel) + ' lb/in';
-    rate.textContent = Math.round(result.rate) + ' lb/in';
+    const ratio = Number(mount.value) / 100;
+    const stiffness = Number(spring.value);
+    const result = ride({ spring: stiffness, motion: ratio });
+    demo.querySelector('[data-spring-mount]').setAttribute('transform', `translate(${26 + 238 * ratio} 0)`);
+    demo.querySelector('[data-example-travel]').textContent = ratio.toFixed(2) + ' in';
+    demo.querySelector('[data-example-rate]').textContent = Math.round(result.wheel) + ' lb/in';
+    controls.querySelector('#example-motion-value').textContent = mount.value + '% along arm';
+    controls.querySelector('#example-spring-value').textContent = stiffness + ' lb/in';
   };
-  slider.addEventListener('input', update);
+  controls.addEventListener('input', update);
   update();
-  spring.hidden = false;
+  controls.hidden = false;
 }
 
 // Both readings are rounded from the independently checked full 1990 reference run.
@@ -27,4 +29,35 @@ if (clocks) {
   switchStart.addEventListener('change', update);
   update();
   clocks.hidden = false;
+}
+
+const directory = document.querySelector('[data-article-directory]');
+if (directory) {
+  const search = directory.querySelector('#article-search');
+  const status = directory.querySelector('[data-article-count]');
+  const groups = [...directory.querySelectorAll('[data-article-group]')].map(group => ({
+    group,
+    items: [...group.querySelectorAll('[data-article-entry]')].map(item => ({
+      item,
+      text: (group.querySelector('summary').textContent + ' ' + item.textContent + ' ' + (item.dataset.search || '')).toLowerCase(),
+    })),
+  }));
+  const update = () => {
+    const query = search.value.trim().toLowerCase();
+    const terms = query ? query.split(/\s+/) : [];
+    let total = 0;
+    for (const { group, items } of groups) {
+      let matches = 0;
+      for (const { item, text } of items) {
+        item.hidden = !terms.every(term => text.includes(term));
+        if (!item.hidden) matches++;
+      }
+      group.hidden = matches === 0;
+      if (query && matches) group.open = true;
+      total += matches;
+    }
+    status.textContent = query ? (total === 1 ? '1 result' : total + ' results') : '';
+  };
+  search.addEventListener('input', update);
+  search.closest('.article-directory-search').hidden = false;
 }

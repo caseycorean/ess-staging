@@ -308,7 +308,7 @@ export function toolsView(state, settings, bridgeHash, saved) {
 
 export function learn() {
   return `<section class="shell workspace">
-    ${pageTitle('Engineering notes', 'Try the physics', 'Explore how weight, force and grip affect a car. Your experiment stays open in the Lab.')}
+    ${pageTitle('Engineering notes', 'Try the physics', 'Explore how weight, force and grip affect a car. Your experiment stays open in Build.')}
     <div class="actions"><a class="button secondary" href="../articles/">Browse all articles</a>
     <a class="button secondary" href="#tools">Try tire loads</a>
     <a class="button secondary" href="../suspension-v2/">Explore suspension geometry</a></div>

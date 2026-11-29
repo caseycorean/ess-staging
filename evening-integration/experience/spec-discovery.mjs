@@ -5,7 +5,7 @@
 //  - No physics here. Every number comes from the shared engine (experience/models.mjs, engine/traction.mjs,
 //    engine/acceleration.mjs) or is plain geometry (gear speed, tire diameter) from the same canonical inputs.
 //  - One experiment state {tune, parts, conditions} for the whole page; every change is listed, reversible and carried
-//    into the Vehicle Lab, Garage and share links.
+//    into Build, Garage and share links.
 //  - Published values, archive figures, ESS estimates and model results are labeled differently.
 // What is new: questions with live headline numbers, one workbench that answers the chosen question in place, a
 // persistent "Your car" readout (side column on wide screens, docked sheet on phones) and next questions suggested
@@ -198,7 +198,7 @@ Q.launch = {
       <div data-out></div>
       <details class="sd-more"><summary>Every tire class in ${ordinal(1)} gear</summary><div data-classes></div></details>
       ${deeper([[article('traction-circle'), 'Understanding the traction circle', 'Why one tire has one grip budget for braking, turning and accelerating.'],
-        [labHref('performance'), 'Gearing and traction in the Vehicle Lab', 'Change surface, final drive and tire on this exact configuration.'],
+        [labHref('performance'), 'Gearing and traction in Build', 'Change surface, final drive and tire on this exact configuration.'],
         [labHref('compare-strip'), 'Watch the quarter-mile run', 'See where the grip-limited start costs time.']])}`;
   },
   bind(body) {
@@ -241,7 +241,7 @@ Q.gearing = {
       <div data-ladder></div>
       <div class="sd-control"><span class="sd-control-label" id="sd-fd-l">Final drive</span><div class="sd-chips" role="group" aria-labelledby="sd-fd-l">${opts.map(o => `<button type="button" data-fd="${o}" aria-pressed="${o === fd}">${fx(o, 2)}${o === s.finalDrive ? ' · stock' : ''}</button>`).join('')}</div></div>
       <div data-out></div>
-      ${deeper([[labHref('performance'), 'Gear-by-gear traction in the Vehicle Lab', 'See where shorter gearing runs out of grip.'], [labHref('compare-strip'), 'Race the change against stock', 'Quarter-mile replay with your gearing.']])}`;
+      ${deeper([[labHref('performance'), 'Gear-by-gear traction in Build', 'See where shorter gearing runs out of grip.'], [labHref('compare-strip'), 'Race the change against stock', 'Quarter-mile replay with your gearing.']])}`;
   },
   bind(body) {
     for (const b of body.querySelectorAll('[data-fd]')) b.onclick = () => {
@@ -273,7 +273,7 @@ Q.power = {
     return `<p class="sd-lede">Power sets acceleration only once the tires can use it. Weight per horsepower is the first number to look at; the torque curve and grip decide how much of it reaches the road.</p>
       <label class="sd-control sd-range"><span class="sd-control-label">Engine output change <output data-o>${sign(pct)}%</output></span><input type="range" min="-30" max="50" step="5" value="${pct}" data-in></label>
       <div class="sd-split"><div data-curve></div><div data-out></div></div>
-      ${deeper([[labHref('build'), 'Build this engine in the Vehicle Lab', 'Enter your own power and torque peaks.'], [article('traction-circle'), 'Grip is a budget', 'Why extra power first shows up as wheelspin.']])}`;
+      ${deeper([[labHref('build'), 'Build this engine in Build', 'Enter your own power and torque peaks.'], [article('traction-circle'), 'Grip is a budget', 'Why extra power first shows up as wheelspin.']])}`;
   },
   bind(body) {
     body.querySelector('[data-in]').oninput = e => {
@@ -315,7 +315,7 @@ Q.balance = {
       <p class="sd-note" data-hint>Pick where the weight goes; the change applies straight away. Locations are typical positions on this ${esc(U('length', v.wheelbase, { digits: 1 }))} wheelbase.</p>
       <div data-out></div>
       ${deeper([[article('weight-distribution-50-50'), 'What 50/50 weight distribution really means', 'Why the percentage alone does not tell you where the mass sits.'],
-        [tool('load-transfer'), 'Load transfer calculator', 'How much load moves when this car brakes, accelerates and turns.'], [labHref('build'), 'Place parts exactly in the Vehicle Lab', 'Enter real positions and part weights.']])}`;
+        [tool('load-transfer'), 'Load transfer calculator', 'How much load moves when this car brakes, accelerates and turns.'], [labHref('build'), 'Place parts exactly in Build', 'Enter real positions and part weights.']])}`;
   },
   bind(body) {
     let op = 'add', amt = 100, from = null;
@@ -357,7 +357,7 @@ Q.tires = {
       <div data-alt aria-live="polite"></div>
       <p class="sd-note">Example sizes for geometry only: no claim about fitment, clearance or load rating. ${qLink('launch', 'Change the tire type (grip) with the launch question')}.</p>
       <div data-out></div>
-      ${deeper([[article('traction-circle') + '#tire-revolution', 'The tire revolution nobody talks about', 'From Understanding the Traction Circle: how much tire compounds have grown the grip budget since this car’s era.'], [labHref('performance'), 'Every tire class, gear by gear', 'In the Vehicle Lab with this configuration.']])}`;
+      ${deeper([[article('traction-circle') + '#tire-revolution', 'The tire revolution nobody talks about', 'From Understanding the Traction Circle: how much tire compounds have grown the grip budget since this car’s era.'], [labHref('performance'), 'Every tire class, gear by gear', 'In Build with this configuration.']])}`;
   },
   bind(body) {
     const size = body.querySelector('[data-in]');
@@ -399,7 +399,7 @@ Q.speed = {
     return `<p class="sd-lede">At low speed nearly all the engine’s power accelerates the car. At high speed most of it goes into pushing air aside, and the power needed rises with the cube of speed.</p>
       <label class="sd-control sd-range"><span class="sd-control-label">Drag area change <output data-o>${sign(pct)}%</output></span><input type="range" min="-30" max="30" step="5" value="${pct}" data-in></label>
       <div data-out></div>
-      ${deeper([[labHref('performance'), 'Speed in each gear in the Vehicle Lab', 'Gearing and drag on one chart.']])}`;
+      ${deeper([[labHref('performance'), 'Speed in each gear in Build', 'Gearing and drag on one chart.']])}`;
   },
   bind(body) {
     body.querySelector('[data-in]').oninput = e => {
@@ -425,7 +425,7 @@ Q.ride = {
     return `<p class="sd-lede">Ride frequency is how quickly each end bounces on its springs. Road cars sit near 1–1.5 Hz, sports cars around 1.5–2, race cars higher. A slightly faster rear keeps the car level over bumps.</p>
       ${['frontSpring', 'rearSpring'].map(k => `<label class="sd-control sd-range"><span class="sd-control-label">${k === 'frontSpring' ? 'Front' : 'Rear'} spring <output data-o="${k}">${U('rate', k === 'frontSpring' ? f : r)}</output></span><input type="range" min="${Math.round(s[k] * .5)}" max="${Math.round(s[k] * 2)}" step="5" value="${k === 'frontSpring' ? f : r}" data-in="${k}"></label>`).join('')}
       <div data-out></div>
-      ${deeper([[tool('spring-rate'), 'Spring rate and ride frequency calculator', 'Work from a target frequency to a spring.'], [labHref('suspension'), 'Suspension geometry in the Vehicle Lab', 'Move the pickup points on this configuration.']])}`;
+      ${deeper([[tool('spring-rate'), 'Spring rate and ride frequency calculator', 'Work from a target frequency to a spring.'], [labHref('suspension'), 'Suspension geometry in Build', 'Move the pickup points on this configuration.']])}`;
   },
   bind(body) {
     for (const k of ['frontSpring', 'rearSpring']) body.querySelector(`[data-in="${k}"]`).oninput = e => {
@@ -482,7 +482,7 @@ async function renderCompare(root) {
     ${ROWS.filter(r => cars.some(c => r[1](c))).map(r => `<tr><th scope="row">${r[0]}</th>${cars.map(c => cell(c, r)).join('')}</tr>`).join('')}
     <tr class="sp-model-row"><th scope="row">ESS model 0–60 / quarter</th>${modelRow.map(m => `<td>${m ? `${fx(m.zeroTo60, 2)} s / ${fx(m.et, 2)} s` : '<small>not modeled: inputs incomplete or inconsistent</small>'}</td>`).join('')}</tr></tbody></table></div>
     <p class="sd-note">Weights can differ in definition (curb, as tested); check the label before comparing.</p>
-    ${cars.length > 1 && modelRow.every(Boolean) ? `<p><a class="sd-btn" href="${esc(compareLab(cars))}">Race these in the Vehicle Lab</a></p>` : ''}`;
+    ${cars.length > 1 && modelRow.every(Boolean) ? `<p><a class="sd-btn" href="${esc(compareLab(cars))}">Compare their acceleration</a></p>` : ''}`;
   const inp = root.querySelector('[data-cmp-in]');
   if (inp) inp.onchange = () => { const hit = lib.find(x => x.title === inp.value); if (hit) addCompare(hit.slug, root); };
   for (const b of root.querySelectorAll('[data-cmp-add]')) b.onclick = () => addCompare(b.dataset.cmpAdd, root);
@@ -537,9 +537,9 @@ function renderReadout() {
     ${c.rm ? `<dl class="sd-ro-times"><div><dt>0–60 mph</dt><dd>${fx(c.rm.magazine.zeroTo60, 2)} s${mod && c.rs ? deltaText(c.rs.magazine.zeroTo60, c.rm.magazine.zeroTo60) : ''}</dd></div><div><dt>Quarter mile</dt><dd>${fx(c.rm.magazine.et, 2)} s${mod && c.rs ? deltaText(c.rs.magazine.et, c.rm.magazine.et) : ''}</dd></div><div><dt>Trap</dt><dd>${U('speed', c.rm.magazine.trap)}</dd></div></dl>
       <p class="sd-ro-note">ESS model, magazine timing. ${c.rs && R.key.et ? `Published test: ${fx(R.key.et.value, 1)} s quarter mile.` : ''}</p>` : '<p class="sd-empty">The model cannot run this configuration.</p>'}
     <a class="sd-ro-gears" href="#q-launch" data-sd-q="launch"><span>Grip used in each gear</span>${gearChart(c.rows, -1, { mini: true })}</a>
-    ${mod ? `<div class="sd-ro-changes"><h3>Changes <button type="button" class="sd-link" data-reset>Reset all</button></h3><ul>${list.map((x, i) => `<li>${esc(x.text)} <button type="button" class="sd-link" data-undo="${i}" aria-label="Undo ${esc(x.text)}">Undo</button></li>`).join('')}</ul></div>` : '<p class="sd-ro-note">Try a change in any question. It applies here, in every other question and in the Vehicle Lab.</p>'}
+    ${mod ? `<div class="sd-ro-changes"><h3>Changes <button type="button" class="sd-link" data-reset>Reset all</button></h3><ul>${list.map((x, i) => `<li>${esc(x.text)} <button type="button" class="sd-link" data-undo="${i}" aria-label="Undo ${esc(x.text)}">Undo</button></li>`).join('')}</ul></div>` : '<p class="sd-ro-note">Try a change in any question. It applies here, in every other question and in Build.</p>'}
     ${nq.length ? `<div class="sd-ro-next"><h3>${mod ? 'What that changed' : 'Where to look next'}</h3><ul>${nq.map(([q, t]) => `<li><a href="#q-${q}" data-sd-q="${q}"><strong>${esc(QUESTIONS[q])}</strong><span>${esc(t)}</span></a></li>`).join('')}</ul></div>` : ''}
-    <div class="sd-ro-actions"><a class="sd-btn sd-btn-hot" href="${esc(labHref('build'))}">Continue in the Vehicle Lab</a><a class="sd-btn" href="${esc(labHref('compare-strip'))}">Race it against the ${esc(opponentName())}</a>
+    <div class="sd-ro-actions"><a class="sd-btn sd-btn-hot" href="${esc(labHref('build'))}">Continue in Build</a><a class="sd-btn" href="${esc(labHref('compare-strip'))}">Race it against the ${esc(opponentName())}</a>
       ${mod ? '<button type="button" class="sd-btn" data-save>Save to My Garage</button><button type="button" class="sd-btn" data-share>Share this experiment</button>' : ''}</div>`;
   readoutBody.querySelector('[data-reset]')?.addEventListener('click', () => { state.tune = {}; state.parts = []; state.conditions = null; state.last = null; rebuildBench(); update('All changes removed. Back to the stock configuration.'); });
   for (const b of readoutBody.querySelectorAll('[data-undo]')) b.onclick = () => { list[+b.dataset.undo].undo(); state.last = null; rebuildBench(); update('Change undone.'); };

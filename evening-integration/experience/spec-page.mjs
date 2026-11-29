@@ -101,7 +101,7 @@ function renderBar() {
     <span>quarter mile</span> <strong>${fx(s.magazine.et, 2)} → ${fx(m.magazine.et, 2)} s</strong> <small>(${sign(m.magazine.et - s.magazine.et, 2)} s)</small></p>` : '';
   bar.innerHTML = `<div class="sp-bar-head"><h2>Your experiment</h2><button type="button" class="sp-link" data-reset>Reset all</button></div>
     <ul>${list.map((c, i) => `<li>${esc(c.text)} <button type="button" class="sp-undo" data-undo="${i}" aria-label="Undo ${esc(c.text)}">Undo</button></li>`).join('')}</ul>${res}
-    <p class="sp-bar-actions"><a class="sp-button primary" href="${esc(labHref('build'))}">Continue in the Vehicle Lab</a>
+    <p class="sp-bar-actions"><a class="sp-button primary" href="${esc(labHref('build'))}">Continue in Build</a>
     <a class="sp-button" href="${esc(labHref('compare-strip'))}">Race it against the ${esc(opponentName())}</a>
     <button type="button" class="sp-button" data-save>Save to My Garage</button><button type="button" class="sp-button" data-share>Share this experiment</button></p>`;
   bar.querySelector('[data-reset]').onclick = () => { state.tune = {}; state.parts = []; state.conditions = null; update('All changes removed. Back to the stock configuration.'); };
@@ -134,7 +134,7 @@ function refreshPanels() {
 function update(message) {
   persist(); renderBar(); refreshPanels(); if (message) say(message);
 }
-const modelNote = '<p class="sp-model-note">ESS model result: the shared acceleration model with this car’s labeled inputs, timed like a magazine test (clock starts after 1 ft of rollout; the Lab replay times from a standstill, about 0.3 s longer). A comparison tool, not a measured or guaranteed time.</p>';
+const modelNote = '<p class="sp-model-note">ESS model result: the shared acceleration model with this car’s labeled inputs, timed like a magazine test (clock starts after 1 ft of rollout; Replay times from a standstill, about 0.3 s longer). A comparison tool, not a measured or guaranteed time.</p>';
 const deltaRow = (label, s, m, d, unit = 's') => `<tr><th scope="row">${label}</th><td>${fx(s, d)} ${unit}</td><td>${fx(m, d)} ${unit}</td><td>${sign(m - s, d)} ${unit}</td></tr>`;
 function modelDelta() {
   const s = run(stockV()), m = run(nowV());
@@ -271,7 +271,7 @@ panels.weight = {
       <label class="sp-field">Location <select data-in="at">${spots.map(([n, x]) => `<option value="${x}">${n}</option>`).join('')}</select></label>
       <label class="sp-field" data-to hidden>Move to <select data-in="to">${spots.map(([n, x], i) => `<option value="${x}" ${i === 4 ? 'selected' : ''}>${n}</option>`).join('')}</select></label>
       <p><button type="button" class="sp-button" data-apply>Apply to the experiment</button></p>
-      <p class="sp-model-note">Locations are typical positions measured from the front axle on this wheelbase (${U('length', wb, { digits: 1 })}). Enter exact positions in the Lab.</p><div data-out aria-live="polite"></div>`;
+      <p class="sp-model-note">Locations are typical positions measured from the front axle on this wheelbase (${U('length', wb, { digits: 1 })}). Enter exact positions in Build.</p><div data-out aria-live="polite"></div>`;
   },
   bind(body) {
     const op = () => body.querySelector('[name="op"]:checked').value;
@@ -299,7 +299,7 @@ panels.weight = {
       <tr><th scope="row">Rear axle</th><td>${U('weight', s.rearLb)}</td><td>${U('weight', v.rearLb)}</td></tr>
       <tr><th scope="row">Weight per hp</th><td>${fx(s.weight / s.hp, 2)} lb/hp</td><td>${fx(v.weight / v.hp, 2)} lb/hp</td></tr></tbody></table></div>
       <p class="sp-source-line">Model weight ${U('weight', s.weight)} (${esc(R.model.inputs.weight?.evidence ?? '')}), front share ${esc(R.model.inputs.front?.evidence ?? '')}.</p>
-      ${modelDelta()}<p><a href="${esc(labHref('build'))}">Build it in the Lab with exact positions →</a> · <a href="${esc(new URL('../../articles/weight-distribution-50-50/', location.href).href)}">Why balance matters</a></p>`;
+      ${modelDelta()}<p><a href="${esc(labHref('build'))}">Build it in Build with exact positions →</a> · <a href="${esc(new URL('../../articles/weight-distribution-50-50/', location.href).href)}">Why balance matters</a></p>`;
   },
 };
 
@@ -328,8 +328,8 @@ panels.suspension = {
       <tr><th scope="row">Wheel rate</th><td>${U('rate', rv.f.wheel)}</td><td>${U('rate', rv.r.wheel)}</td></tr>
       <tr><th scope="row">Ride frequency</th><td>${fx(rv.f.hz, 2)} Hz${rv.f.hz !== rs.f.hz ? ` <small>was ${fx(rs.f.hz, 2)}</small>` : ''}</td><td>${fx(rv.r.hz, 2)} Hz${rv.r.hz !== rs.r.hz ? ` <small>was ${fx(rs.r.hz, 2)}</small>` : ''}</td></tr></tbody></table></div>
       <p>Wheel rate = spring rate × motion ratio². Rear-to-front frequency ratio ${fx(rv.r.hz / rv.f.hz, 2)}.</p>
-      ${anyEst ? '<p class="sp-model-note"><strong>Springs and motion ratios here are ESS estimates</strong> (typical ride frequency for this type of car), not this car’s published rates. Enter real rates in the Lab.</p>' : ''}
-      <p><a href="${esc(labHref('suspension'))}">Move the suspension geometry in the Lab →</a></p>`;
+      ${anyEst ? '<p class="sp-model-note"><strong>Springs and motion ratios here are ESS estimates</strong> (typical ride frequency for this type of car), not this car’s published rates. Enter real rates in Build.</p>' : ''}
+      <p><a href="${esc(labHref('suspension'))}">Move the suspension geometry in Build →</a></p>`;
   },
 };
 
@@ -431,7 +431,7 @@ async function renderCompare() {
     ${ROWS.filter(r => cars.some(c => r[1](c))).map(r => `<tr><th scope="row">${r[0]}</th>${cars.map(c => cell(c, r)).join('')}</tr>`).join('')}
     <tr class="sp-model-row"><th scope="row">ESS model 0–60 / quarter</th>${modelRow.map(m => `<td>${m ? `${fx(m.zeroTo60, 2)} s / ${fx(m.et, 2)} s` : '<small>not modeled: inputs incomplete or inconsistent</small>'}</td>`).join('')}</tr></tbody></table></div>
     <p class="sp-model-note">Bars are relative to the largest value in each row and only illustrate the printed numbers. Weights can differ in definition (curb, as tested); check the label before comparing.</p>
-    ${cars.length > 1 && modelRow.every(Boolean) ? `<p><a class="sp-button" href="${esc(compareLab(cars))}">Race these in the Vehicle Lab</a></p>` : ''}`;
+    ${cars.length > 1 && modelRow.every(Boolean) ? `<p><a class="sp-button" href="${esc(compareLab(cars))}">Compare their acceleration</a></p>` : ''}`;
   const inp = root.querySelector('[data-cmp-in]');
   if (inp) inp.onchange = () => { const hit = lib.find(x => x.title === inp.value); if (hit) addCompare(hit.slug); };
   for (const b of root.querySelectorAll('[data-cmp-add]')) b.onclick = () => addCompare(b.dataset.cmpAdd);

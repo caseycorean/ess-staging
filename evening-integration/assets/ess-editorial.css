@@ -124,3 +124,34 @@ body.ess-theme.weight-tool { --card: var(--ess-panel); --border: var(--ess-line)
 .article-example-control output{margin-inline-start:auto;font-variant-numeric:tabular-nums}
 .article-example-control input[type="checkbox"]{width:20px;height:20px;accent-color:var(--np-blue,#24526f)}
 .article-example-control p[aria-live]{color:var(--np-ink,#20242a)}
+
+.spring-demo { margin-block: .85rem 1.3rem; padding: .8rem 1rem; }
+.spring-demo figcaption { margin: 0; }
+.spring-demo svg { display: block; width: 100%; max-width: 360px; height: auto; margin-inline: auto; }
+.spring-demo p.spring-demo-result { margin: .25rem 0 .5rem; }
+.spring-demo-result > strong { font-size: 1.35rem; }
+.spring-demo-result span { display: block; font-size: .89rem; }
+.spring-demo-controls label { display: flex; flex-wrap: wrap; gap: .25rem .55rem; font-weight: 600; }
+.spring-demo-controls output { color: var(--np-copy,#42464c); font-variant-numeric: tabular-nums; }
+.spring-demo-controls input[type="range"] { display: block; width: 100%; min-height: 32px; margin: 0; accent-color: var(--np-blue,#24526f); }
+.spring-formula span { display: block; margin-top: .35rem; }
+@media (min-width: 650px) {
+  .spring-demo-controls:not([hidden]) { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+}
+.spring-calculator .fields > div { display: grid; grid-template-rows: 1fr auto; }
+.spring-field-label { display: flex; align-items: start; gap: .3rem; }
+.spring-field-label label { margin: 0; }
+
+.article table.data caption { caption-side: top; text-align: left; font-weight: 700; margin-bottom: .45rem; }
+.article-directory-search { max-width: 32rem; margin: 1rem 0; }
+.article-directory-search p { margin: .25rem 0 0; font-size: .9rem; }
+.article-directory-search p:empty { display: none; }
+.article-directory-feature { display: flex; align-items: center; gap: .85rem; margin: .75rem 0 1rem; }
+.article-directory-feature img { width: clamp(86px, 24vw, 140px); height: auto; border-radius: 6px; }
+.article-directory-feature div { display: grid; gap: .12rem; }
+.article-directory-feature span { font-size: .9rem; }
+.article-directory [data-article-group] { margin: .45rem 0; border-block-end: 1px solid var(--np-rule,#d5cebe); }
+.article-directory summary { padding: .6rem 0; font-weight: 700; cursor: pointer; }
+.article-directory ul { list-style: none; padding: 0; margin: 0 0 .5rem; }
+.article-directory li { padding: .4rem 0; }
+.article-directory li p { margin: .08rem 0 0; color: var(--np-copy,#42464c); font-size: .91rem; }

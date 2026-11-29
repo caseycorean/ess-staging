@@ -626,7 +626,7 @@ async function suspShare() {
 
 async function share() {
   const url = experimentUrl();
-  const title = 'ESS Vehicle Lab comparison';
+  const title = 'ESS vehicle comparison';
   const oval = replay.event === 'oval';
   const currentEvent = oval ? 'test oval lap' : 'quarter mile';
   const results = replay.entries.map(({setup, run}) => {

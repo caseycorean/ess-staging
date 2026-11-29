@@ -1,7 +1,7 @@
 // ESS specification page, second demonstration (Claude, 25 Nov 2026 night). Owner review only: 1977 Firebird Formula.
 // Hydrates the static page built by _build/spec_story.py from the embedded knowledge record (#ess-spec-data).
 // Same rules as spec-page.mjs / spec-discovery.mjs: no physics here (shared engine only), one reversible experiment
-// state carried into the Vehicle Lab, and published values, archive figures, estimates and model results labeled apart.
+// state carried into Build, and published values, archive figures, estimates and model results labeled apart.
 // New here: a gauge-cluster strip that stays with the visitor, a contents-style question index, a guided "next
 // question" path, sources shown on demand, and questions chosen for this car (torque vs rpm, period tires, nose weight,
 // tall gearing, factory chassis settings, 25 years of Firebird).
@@ -155,7 +155,7 @@ Q.torque = {
       <p class="st-formula" data-formula></p>
       <label class="st-ctl"><span>Try an engine output change <output data-o="pct">${sign(pct)}%</output></span><input type="range" min="-20" max="60" step="5" value="${pct}" data-in="pct"></label>
       <div data-out></div>
-      ${deeper([[page('1991-ferrari-f40'), 'Ferrari F40', 'The opposite recipe: a small, high-revving engine.'], [labHref('build'), 'Try a different engine in the Vehicle Lab', 'Swap in another engine package and keep the rest of this car.']])}`;
+      ${deeper([[page('1991-ferrari-f40'), 'Ferrari F40', 'The opposite recipe: a small, high-revving engine.'], [labHref('build'), 'Try a different engine in Build', 'Swap in another engine package and keep the rest of this car.']])}`;
   },
   bind(b) {
     b.querySelector('[data-in="rpm"]').oninput = e => { state.rpm = +e.target.value; persist(); this.refresh(b); };
@@ -208,7 +208,7 @@ Q.tires = {
       <h4 class="st-h4">A different size</h4><p class="st-note">Size changes diameter, which acts like an axle-ratio change. It does not tell you about fitment, clearance or load rating.</p>
       <div class="st-inline"><input type="text" aria-label="Tire size" placeholder="${esc(R.tires?.tireRear?.size ?? '245/60R15')}" value="${esc(state.altTire)}" data-in="size" autocomplete="off" spellcheck="false">${['245/60R15', '255/50R16', '275/40R17'].map(x => `<button type="button" class="st-chip" data-size="${x}">${x}</button>`).join('')}</div>
       <div data-alt aria-live="polite"></div>
-      ${deeper([[article('traction-circle') + '#tire-revolution', 'The tire revolution nobody talks about', 'From Understanding the Traction Circle: how tire compounds have grown the grip budget since 1977.'], [labHref('performance'), 'Every tire class, gear by gear', 'In the Vehicle Lab with this configuration.']])}`;
+      ${deeper([[article('traction-circle') + '#tire-revolution', 'The tire revolution nobody talks about', 'From Understanding the Traction Circle: how tire compounds have grown the grip budget since 1977.'], [labHref('performance'), 'Every tire class, gear by gear', 'In Build with this configuration.']])}`;
   },
   bind(b) {
     b.addEventListener('click', e => { const t = e.target.closest('[data-tire]'); if (!t) return; state.conditions = t.dataset.tire === 'radial70s' ? null : { tire: t.dataset.tire }; state.last = 'tire'; update(t.dataset.tire === 'radial70s' ? 'Back to the period tires.' : `${tireClasses[t.dataset.tire].label} applied.`); });
@@ -248,7 +248,7 @@ Q.balance = {
       <div data-balance></div>
       <div class="st-ctl"><span>Try a common change</span><div class="st-chips"><button type="button" class="st-chip" data-preset="battery">Battery to the trunk <small>assumes 45 lb</small></button><button type="button" class="st-chip" data-preset="driver">Add a 180 lb driver</button></div></div>
       <div class="st-ctl"><span>Or add weight</span><div class="st-chips">${spots.map(([n, x]) => `<button type="button" class="st-chip" data-at="${x}" data-name="${esc(n)}">+${esc(U('weight', 100))} at ${esc(n.toLowerCase())}</button>`).join('')}</div></div>
-      <p class="st-note">Positions are typical locations measured from the front axle on this ${esc(U('length', wb, { digits: 1 }))} wheelbase. Enter exact positions in the Lab.</p>
+      <p class="st-note">Positions are typical locations measured from the front axle on this ${esc(U('length', wb, { digits: 1 }))} wheelbase. Enter exact positions in Build.</p>
       <div data-out></div>
       ${deeper([[article('weight-distribution-50-50'), 'What 50/50 weight distribution really means', 'Why the percentage alone does not say where the mass sits.'], [page('1991-ferrari-f40'), 'Ferrari F40', 'The same idea turned around: 58% on the rear.'], [tool('load-transfer'), 'Load transfer calculator', 'How load moves under braking, acceleration and cornering.']])}`;
   },
@@ -281,7 +281,7 @@ Q.gearing = {
       <div data-ladder></div>
       <div class="st-ctl"><span>Axle ratio</span><div class="st-chips">${this.ratios().map(o => `<button type="button" data-fd="${o}" aria-pressed="${o === fd}">${fx(o, 2)}${o === stockV().finalDrive ? ' · stock' : ''}</button>`).join('')}</div></div>
       <div data-out></div>
-      ${deeper([[labHref('performance'), 'Gearing and grip in the Vehicle Lab', 'Each gear against the tires, with this configuration.']])}`;
+      ${deeper([[labHref('performance'), 'Gearing and grip in Build', 'Each gear against the tires, with this configuration.']])}`;
   },
   bind(b) {
     for (const x of b.querySelectorAll('[data-fd]')) x.onclick = () => { const s = stockV(), r = +x.dataset.fd; if (Math.abs(r - s.finalDrive) < .005) delete state.tune.finalDrive; else state.tune.finalDrive = r; state.last = 'finalDrive';
@@ -321,7 +321,7 @@ Q.chassis = {
           <figcaption><b>Front wheel travel</b><span class="st-tol">as published</span> ${TRAVEL.up} in of jounce (bump) and ${TRAVEL.down} in of rebound from ride height.</figcaption></figure>` : ''}
       </div>
       <div data-out></div>
-      ${deeper([[labHref('suspension'), 'Front geometry in the Vehicle Lab', 'Move the pickup points and see camber change through travel.'], [tool('spring-rate'), 'Spring rate and ride frequency', 'Work from a target frequency to a spring.'], [article('traction-circle'), 'Understanding the traction circle', 'Why the tire’s contact with the road matters in every direction.']])}`;
+      ${deeper([[labHref('suspension'), 'Front geometry in Build', 'Move the pickup points and see camber change through travel.'], [tool('spring-rate'), 'Spring rate and ride frequency', 'Work from a target frequency to a spring.'], [article('traction-circle'), 'Understanding the traction circle', 'Why the tire’s contact with the road matters in every direction.']])}`;
   },
   bind(b) { this.refresh(b); },
   refresh(b) {
@@ -351,7 +351,7 @@ Q.decades = {
       ${rows.filter(r => cars.some(x => r[1](x))).map(r => `<tr><th scope="row">${r[0]}</th>${cars.map(x => { const o = r[1](x); return `<td>${o && o.value != null ? r[2](o) : '—'}</td>`; }).join('')}</tr>`).join('')}
       <tr class="st-model-row"><th scope="row">ESS model, quarter mile</th>${model.map(m => `<td>${m ? fx(m.et, 2) + ' s' : '<small>not modeled</small>'}</td>`).join('')}</tr></tbody></table></div>
       <p class="st-note">Published values with their own definitions; weights may be curb or as tested. Model times are ESS estimates with magazine timing${isModified() ? '; this car’s column includes your changes' : ''}.</p>
-      ${cars.length > 1 && model.every(Boolean) ? `<p><a class="st-btn" href="${esc(this.lab(cars))}">Race them in the Vehicle Lab</a></p>` : ''}`;
+      ${cars.length > 1 && model.every(Boolean) ? `<p><a class="st-btn" href="${esc(this.lab(cars))}">Compare their acceleration</a></p>` : ''}`;
   },
   lab(cars) { const keys = ['a', 'b', 'c'], st = { focus: 'a', event: 'strip' }; cars.forEach((x, i) => { st[keys[i]] = x.slug === R.slug ? setup() : newSetup(x.labId); st[keys[i] + 'Mode'] = x.slug === R.slug && isModified() ? 'after' : 'before'; }); return new URL('?via=reference' + shareFragment(st, 'compare'), labRoot).href; },
 };
@@ -381,7 +381,7 @@ function renderCluster() {
     <details class="st-cluster-more"><summary>${mod ? 'Changes & actions' : 'Actions'}</summary><div>
       ${wc ? `<p class="st-wc">${esc(wc[1])} <a href="#q-${wc[0]}" data-st-q="${wc[0]}">See why</a></p>` : ''}
       ${mod ? `<ul>${list.map((x, i) => `<li>${esc(x.text)} <button type="button" class="st-link" data-undo="${i}" aria-label="Undo ${esc(x.text)}">Undo</button></li>`).join('')}</ul><p><button type="button" class="st-link" data-reset>Reset all</button></p>` : '<p>Make a change in any answer; it shows here and goes with you into the Lab.</p>'}
-      <p class="st-acts"><a class="st-btn st-btn-hot" href="${esc(labHref('build'))}">Continue in the Vehicle Lab</a><a class="st-btn" href="${esc(labHref('compare-strip'))}">Race it</a>${mod ? '<button type="button" class="st-btn" data-save>Save</button><button type="button" class="st-btn" data-share>Share</button>' : ''}</p>
+      <p class="st-acts"><a class="st-btn st-btn-hot" href="${esc(labHref('build'))}">Continue in Build</a><a class="st-btn" href="${esc(labHref('compare-strip'))}">Race it</a>${mod ? '<button type="button" class="st-btn" data-save>Save</button><button type="button" class="st-btn" data-share>Share</button>' : ''}</p>
       <p class="st-note">ESS model, magazine timing. The archive road test: ${R.key.t60 ? fx(R.key.t60.value, 1) + ' s to 60, ' : ''}${R.key.et ? fx(R.key.et.value, 1) + ' s quarter mile' : '—'}.</p></div></details></div>`;
   const more = cluster.querySelector('details'); if (clusterOpen) more.open = true; more.ontoggle = () => { clusterOpen = more.open; };
   cluster.querySelector('[data-reset]')?.addEventListener('click', () => { state.tune = {}; state.parts = []; state.conditions = null; state.last = null; rebuild(); update('Back to the car as built.'); });

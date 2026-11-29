@@ -2,7 +2,7 @@
 // Hydrates the page built by _build/spec_guided.py from the embedded knowledge record (#ess-spec-data).
 //
 // Same rules as the F40 and Firebird demonstrations: no physics here (shared engine only), one reversible experiment state
-// carried into the Vehicle Lab, and published values, estimates and model results labeled apart.
+// carried into Build, and published values, estimates and model results labeled apart.
 //
 // New here: the questions are reusable ENGINEERING EXPERIENCES, not per-car pages. Each experience declares
 //   needs(c)   which data it requires (it is skipped when the record cannot support it),
@@ -326,7 +326,7 @@ E.tires = {
       <h4 class="sg-h4">A different size</h4><p class="sg-note">${R.tires?.tireRear ? `Published size ${esc(R.tires.tireRear.size)}.` : `No tire size is on record for this configuration; the model uses an estimated ${esc(U('length', stockV().diameter, { digits: 1 }))} diameter.`} A size change acts like an axle-ratio change; it says nothing about fitment, clearance or load rating.</p>
       <div class="sg-inline"><input type="text" aria-label="Tire size" placeholder="225/55R16" value="${esc(state.altTire)}" data-in="size" autocomplete="off" spellcheck="false">${['225/55R16', '245/45R17', '275/40R17'].map(x => `<button type="button" class="sg-chip" data-size="${x}">${x}</button>`).join('')}</div>
       <div data-alt aria-live="polite"></div>
-      ${deeper([['article', href('../../articles/traction-circle/#tire-revolution'), 'The tire revolution nobody talks about', 'From Understanding the Traction Circle: how tire compounds have grown the grip budget.'], ['lab', labHref('performance'), 'Every tire class, gear by gear', 'In the Vehicle Lab with this configuration.']])}`;
+      ${deeper([['article', href('../../articles/traction-circle/#tire-revolution'), 'The tire revolution nobody talks about', 'From Understanding the Traction Circle: how tire compounds have grown the grip budget.'], ['lab', labHref('performance'), 'Every tire class, gear by gear', 'In Build with this configuration.']])}`;
   },
   bind(b) {
     b.addEventListener('click', e => { const t = e.target.closest('[data-tire]'); if (!t) return; state.conditions = t.dataset.tire === matchedDefault() ? null : { tire: t.dataset.tire }; state.last = 'tire'; update(state.conditions ? `${tireClasses[t.dataset.tire].label} applied.` : 'Back to the stock tire assumption.'); });
@@ -524,7 +524,7 @@ E.compare = {
         <label class="sg-find"><span>Or find any car</span><input type="search" list="sg-cmp-list" data-find placeholder="Type a make or model" autocomplete="off"></label>
         <datalist id="sg-cmp-list">${pool.map(x => `<option value="${esc(x.title)}"></option>`).join('')}</datalist></div>`
         : `<p class="sg-note">Remove a car (×) to add another.</p>`}
-      ${cars.length > 1 && model.slice(0, 3).every(Boolean) ? `<p><a class="btn-small primary sg-a" href="${esc(this.lab(cars.slice(0, 3)))}">Race ${cars.length > 3 ? 'the first three' : 'them'} in the Vehicle Lab</a></p>` : ''}`;
+      ${cars.length > 1 && model.slice(0, 3).every(Boolean) ? `<p><a class="btn-small primary sg-a" href="${esc(this.lab(cars.slice(0, 3)))}">Race ${cars.length > 3 ? 'the first three' : 'them'} in Compare</a></p>` : ''}`;
     const find = root.querySelector('[data-find]');
     if (find) find.onchange = () => { const x = pool.find(c => c.title === find.value.trim()); if (x && state.compare.length < MAX && !state.compare.includes(x.slug)) { state.compare.push(x.slug); persist(); this.refresh(b); } };
     for (const x of root.querySelectorAll('[data-rm]')) x.onclick = () => { state.compare = state.compare.filter(s => s !== x.dataset.rm); persist(); this.refresh(b); };
@@ -563,7 +563,7 @@ function renderBar() {
     <div class="sg-pairs">${c.rm && c.rs ? pair('0–60 mph', c.rs.magazine.zeroTo60, c.rm.magazine.zeroTo60, 1) + pair('¼ mile', c.rs.magazine.et, c.rm.magazine.et) : ''}${c.rows[0] ? `<div class="sg-pair"><span>Grip in 1st</span><b class="s-${c.rows[0].status}">${fx(c.rows[0].utilization * 100)}<em>%</em></b></div>` : ''}</div>
     <details class="sg-bar-more"${barOpen ? ' open' : ''}><summary>${mod ? 'Your changes' : 'Actions'}</summary><div>
       ${wc ? `<p class="sg-wc">${esc(wc[1])} <a href="#explore" data-sg-q="${wc[0]}">See why</a></p>` : ''}
-      ${mod ? `<ul>${list.map((x, i) => `<li><span class="c-mod">${esc(x.text)}</span> <button type="button" class="sg-link" data-undo="${i}" aria-label="Undo ${esc(x.text)}">Undo</button></li>`).join('')}</ul><p><button type="button" class="sg-link" data-reset>Back to stock</button></p>` : '<p>Make a change in any answer; it shows here and goes with you into the Vehicle Lab.</p>'}
+      ${mod ? `<ul>${list.map((x, i) => `<li><span class="c-mod">${esc(x.text)}</span> <button type="button" class="sg-link" data-undo="${i}" aria-label="Undo ${esc(x.text)}">Undo</button></li>`).join('')}</ul><p><button type="button" class="sg-link" data-reset>Back to stock</button></p>` : '<p>Make a change in any answer; it shows here and goes with you into Build.</p>'}
       <p class="sg-acts"><a class="btn-small primary sg-a" href="${esc(labHref('build'))}">Modify this car</a><a class="btn-small sg-a" href="${esc(labHref('compare-strip'))}">Race it against stock</a>${id ? `<a class="btn-small sg-a" href="${esc(new URL('../replay/?car=' + encodeURIComponent(id) + '#brake', labRoot).href)}">Watch it brake and corner</a><a class="btn-small sg-a" href="${esc(new URL('../simulate/?car=' + encodeURIComponent(id), labRoot).href)}">Numbers and charts</a>` : ''}${mod ? '<button type="button" class="btn-small" data-save>Save to My Garage</button><button type="button" class="btn-small" data-share>Share</button>' : ''}</p>
       <p class="sg-note">ESS model estimate, magazine timing (1-ft rollout). Not a measured result.</p>${roadTestHtml(c)}</div></details></div>`;
   const more = bar.querySelector('details'); more.ontoggle = () => { barOpen = more.open; };

@@ -98,7 +98,7 @@ if (share) {
     const url = new URL(share.dataset.shareReference, location.href);
     url.searchParams.set('via', 'share');
     track('share_attempt', {capability:'reference'});
-    const outcome = await shareResult(url.href, document.querySelector('h1').textContent, 'Stock setup in Endicott Speed Shop Vehicle Lab.');
+    const outcome = await shareResult(url.href, document.querySelector('h1').textContent, 'Stock setup in Endicott Speed Shop.');
     track('share_outcome', {capability:'reference', outcome});
     const messages = {shared:'Share sheet completed.', copied:'Stock setup link copied.',
       cancelled:'Sharing cancelled.', manual:'Copy the stock setup link below.'};

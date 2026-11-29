@@ -75,7 +75,7 @@ import { tireLoads } from '../engine/loads.mjs';
     root.innerHTML =
       '<div class="gl-shared" hidden>You opened a setup someone shared: their numbers, the same math. Change anything, or <button type="button" class="gl-link" data-act="example">start from the example car</button>.</div>' +
       (fromLink && fromLink.bad ? '<div class="gl-shared">That shared link didn’t contain a complete setup, so the example car is shown instead.</div>' : "") +
-      '<p class="hint gl-scope">Illustrative tire-load model. <a href="' + labHref + '">Test your active vehicle in the Lab</a>.</p>' +
+      '<p class="hint gl-scope">Illustrative tire-load model. <a href="' + labHref + '">Test your working car</a>.</p>' +
       '<div class="gl-wrap"><figure class="gl-fig"><svg viewBox="0 0 320 420" role="img" aria-labelledby="gl-svgt"><title id="gl-svgt">Top view of the car, front at the top, turning right. Each tire’s circle grows or shrinks with the load it carries; the dashed ring is its load when parked.</title><g class="gl-svg"></g></svg>' +
       '<figcaption>Top view, front at the top, turning right. Circle = load on that tire; dashed ring = parked; orange = the most lightly loaded tire.</figcaption></figure>' +
       '<div class="gl-ctl">' +
